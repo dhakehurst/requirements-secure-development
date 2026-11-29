@@ -1,7 +1,8 @@
 # 01 Requirements for Libraries
 
-Part of the Secure Development Requirements for Libraries, version 0.9 (draft), 2026-11-27. Read the
-[README](README.md) first: it gives the wording rules, the working model, the terms and the sources.
+Part of the Secure Development Requirements for Libraries, version 0.10 (draft), 2026-11-29. Read
+the [README](README.md) first: it gives the wording rules, the working model, the terms and the
+sources.
 
 ## Scope
 
@@ -106,9 +107,12 @@ done once per repository; the section "The Person's Part" lists all of it.
   in the repository. The repository contains the list of direct dependencies (for example the
   version catalogue or package manifest). This covers build plug-ins and CI actions (pinned by
   commit hash). The versions the library declares in its published metadata state what it is
-  compatible with and are not strict pins, unless a strict version is needed for a recorded reason,
-  so that users can take security updates of shared dependencies. *Who:* agent; CI enforces it.
-  *OSPS Level 1:* OSPS-QA-02.01. *Sources:* SSDF PW.4, PS.2; SLSA; OWASP SCVS.
+  compatible with and are not strict pins, so that users can take security updates of shared
+  dependencies. A strict version is used only where it is needed; the reason is then given in a
+  comment next to the pin in the build file and in the user documentation (LIB-13), and a test
+  checks that the library gives a clear error with any other version of that dependency. *Who:*
+  agent; CI enforces it. *OSPS Level 1:* OSPS-QA-02.01. *Sources:* SSDF PW.4, PS.2; SLSA; OWASP
+  SCVS.
 - **DEP-03 (MUST) New dependencies checked and approved.** A new direct dependency is checked before
   it is added (document 02, section 6: need, maintenance, known vulnerabilities, licence, its own
   dependencies, and that it exists under that exact name in the registry). The person approves each
@@ -208,8 +212,11 @@ done once per repository; the section "The Person's Part" lists all of it.
 
 - **LIB-07 (MUST NOT) No hidden network use or telemetry.** The library MUST NOT send data over the
   network, write outside the locations given by its caller, or collect telemetry, unless that is its
-  documented purpose. *Who:* agent; checked in every review. *Sources:* EU CRA Annex I Part I; GDPR
-  Article 25.
+  documented purpose. A build tool or compiler plug-in also starts no processes, downloads nothing
+  and writes nothing outside the build's own directories other than as it documents; it uses only
+  the repositories and tools configured in the build, reads no credentials or environment variables
+  it was not given, and does not change the configuration of other projects. *Who:* agent; checked
+  in every review. *Sources:* EU CRA Annex I Part I; GDPR Article 25.
 
 ### Open Source Project (LIB)
 

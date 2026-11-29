@@ -1,7 +1,8 @@
 # 02 Guidance for Code Agents
 
-Part of the Secure Development Requirements for Libraries, version 0.9 (draft), 2026-11-27. Read the
-[README](README.md) first: it gives the wording rules, the working model, the terms and the sources.
+Part of the Secure Development Requirements for Libraries, version 0.10 (draft), 2026-11-29. Read
+the [README](README.md) first: it gives the wording rules, the working model, the terms and the
+sources.
 
 ## 1. How to Use This Guidance
 
@@ -89,6 +90,8 @@ fixes or answers each finding before merge. The review then sets the review chec
   documented.
 - **No hidden effects** (LIB-07). No network calls, telemetry, writes outside the locations given by
   the caller, global state changes, or background threads that the caller did not ask for.
+- **Plug-ins run in their users' builds.** All code of a build or compiler plug-in is
+  security-relevant (see "Keep security code in few places") and is reviewed as such (LIB-07).
 - **Fail clearly.** Invalid or unsupported input gives a clear error. It never gives a result that
   looks valid but is silently wrong or incomplete.
 - **Few runtime dependencies.** Every runtime dependency becomes a dependency of every user. Prefer

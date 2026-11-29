@@ -1,7 +1,8 @@
 # A1 Kotlin and Gradle Annex
 
-Part of the Secure Development Requirements for Libraries, version 0.9 (draft), 2026-11-27. Read the
-[README](README.md) first: it gives the wording rules, the working model, the terms and the sources.
+Part of the Secure Development Requirements for Libraries, version 0.10 (draft), 2026-11-29. Read
+the [README](README.md) first: it gives the wording rules, the working model, the terms and the
+sources.
 
 ## Scope
 
@@ -54,7 +55,11 @@ Where one is not followed, the requirement still has to be met another way.
   CI job); on a developer computer from the user's own Gradle home or a key store, never from a file
   in the repository. *Implements:* SRC-07.
 - **KMP-13 CI runs every target.** CI runs the tests of every supported target (for example
-  `jvmTest`, `jsTest`, `wasmJsTest`, native test tasks), not only the JVM. *Implements:* TST-01.
+  `jvmTest`, `jsTest`, `wasmJsTest`, native test tasks), not only the JVM. For a Gradle plug-in or a
+  Kotlin compiler plug-in, the supported targets also include the supported Gradle and Kotlin
+  versions, which the documentation states (LIB-13). CI runs functional tests that apply the plug-in
+  in a real build (for example with Gradle TestKit), at least with the lowest and the highest
+  supported version of each. *Implements:* TST-01, LIB-13.
 - **KMP-21 Publishing to Maven Central or the Gradle Plugin Portal.** Libraries are published to
   Maven Central; Gradle plug-ins are published to Maven Central or the Gradle Plugin Portal (with
   the `com.gradle.plugin-publish` plug-in). Publishing is done from CI only, with the publishing
