@@ -260,4 +260,4 @@ From version 1.0, when changes are proposed as merge requests, the owner also se
 - release tags that are never moved or deleted (README, "Versions"), which MAY be signed so that
   users can check them.
 
-These are platform settings, so the owner makes them; agents only propose them (`AGENTS.md`).
+These are platform settings, so the owner makes them.
