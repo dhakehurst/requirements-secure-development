@@ -182,13 +182,15 @@ them states the reason in its merge request, and updates this section.
   could meet no set. A public library or application depends only on publicly available
   components, because its users could not obtain a private one, and a build that needs private
   credentials cannot run its tests on contributions from forks (BLD-04, TST-01).
-- **D16 No calendar periods for voluntary applications.** Recurring duties of an application that
-  is maintained voluntarily are tied to events, not to the calendar: agent reviews are sampled
-  before each release (AGT-20), access is checked when it changes (SRC-02, as in D10), the backup
-  is updated before each release and restored before each major release (SRC-13), the checklist is
+- **D16 No calendar periods for voluntary applications.** Recurring duties of an application that is
+  maintained voluntarily are tied to events, not to the calendar: agent reviews are sampled before
+  each release (AGT-20), access is checked when it changes (SRC-02, as in D10), the backup is
+  updated before each release and restored before each major release (SRC-13), the checklist is
   reviewed before each major release (GOV-04), and the person review of an emergency change follows
-  before the next release (CHG-03). A fixed period is a time limit that a volunteer cannot promise,
-  for the same reason as D4. Where support is offered commercially, the calendar periods apply.
+  before the next release (CHG-03). A recorded assessment that a vulnerability does not affect the
+  software has no expiry date; it is checked again on events (DEP-05, DEP-06). A fixed period is a
+  time limit that a volunteer cannot promise, for the same reason as D4. Where support is offered
+  commercially, the calendar periods apply.
 
 ## 5. Editing Rules
 

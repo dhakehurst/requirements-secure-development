@@ -1,6 +1,6 @@
 # 02 Guidance for Code Agents
 
-Part of the Secure Development Requirements for Libraries, version 0.10 (draft), 2026-11-29. Read
+Part of the Secure Development Requirements for Libraries, version 0.11 (draft), 2026-11-29. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -167,7 +167,9 @@ Also:
   unexplained checksum failure go away.
 - When the vulnerability scan reports a finding, check whether the vulnerable code is reachable from
   the library. Prefer updating; where that is not possible, write a short assessment (for example in
-  the style of a VEX statement) and tell the person.
+  the style of a VEX statement) and tell the person. In a scanner's ignore file, do not set an
+  expiry date (for example `ignoreUntil` in OSV-Scanner); the assessment is checked again when the
+  dependency is updated or the advisory changes (DEP-05).
 - Accept automated update merge requests (for example from a dependency bot) only after the usual
   review and checks.
 - Code copied from elsewhere (snippets, vendored files) is recorded with its source, version and

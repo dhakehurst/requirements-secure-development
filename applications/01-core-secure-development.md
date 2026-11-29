@@ -1,6 +1,6 @@
 # 01 Core Secure Development Requirements
 
-Part of the Secure Development Requirements for Applications, version 0.8 (draft), 2026-11-27. Read
+Part of the Secure Development Requirements for Applications, version 0.9 (draft), 2026-11-29. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -259,7 +259,10 @@ apply as listed in the README.
 - **DEP-06 (MUST) Dependency vulnerabilities fixed in time.** Known vulnerabilities in dependencies
   are fixed within the time limits of VUL-04 where they apply, otherwise on a best-effort basis
   (VUL-10), or have a recorded assessment that the software is not affected (for example a VEX
-  statement). *Sources:* ISO 27001 A.8.8; SSDF RV.2; EU CRA Annex I Part II.
+  statement). For an application maintained voluntarily, an assessment has no expiry date: it is
+  checked again when the dependency is updated, when the advisory changes, or when the software
+  starts to use the affected code. Where support is offered commercially, it MAY have a review date.
+  *Sources:* ISO 27001 A.8.8; SSDF RV.2; EU CRA Annex I Part II.
 - **DEP-07 (MUST) No snapshot dependencies in releases.** Releases do not depend on unreleased or
   changeable versions of dependencies (snapshots, branches, local builds). *Sources:* SSDF PS.3;
   SLSA.

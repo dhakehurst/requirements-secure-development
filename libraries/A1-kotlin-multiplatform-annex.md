@@ -1,6 +1,6 @@
 # A1 Kotlin and Gradle Annex
 
-Part of the Secure Development Requirements for Libraries, version 0.10 (draft), 2026-11-29. Read
+Part of the Secure Development Requirements for Libraries, version 0.11 (draft), 2026-11-29. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 

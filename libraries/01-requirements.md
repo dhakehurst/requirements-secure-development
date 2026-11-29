@@ -1,6 +1,6 @@
 # 01 Requirements for Libraries
 
-Part of the Secure Development Requirements for Libraries, version 0.10 (draft), 2026-11-29. Read
+Part of the Secure Development Requirements for Libraries, version 0.11 (draft), 2026-11-29. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -123,9 +123,11 @@ done once per repository; the section "The Person's Part" lists all of it.
 - **DEP-05 (MUST) Vulnerability scanning.** All dependencies, direct and transitive, are scanned for
   known vulnerabilities on every change, as a check that must pass before a merge, and at least
   weekly, against a public vulnerability database (for example OSV). A finding is fixed by an
-  update, or has a short recorded assessment that the library is not affected. *Who:* CI, set up
-  once by an agent; agents propose the updates. *Evidence:* scan results. *Sources:* ISO 27001
-  A.8.8; SSDF RV.1, RV.2; EU CRA Annex I Part II.
+  update, or has a short recorded assessment that the library is not affected. An assessment has no
+  expiry date: it is checked again when the dependency is updated, when the advisory changes, or
+  when the library starts to use the affected code. *Who:* CI, set up once by an agent; agents
+  propose the updates. *Evidence:* scan results. *Sources:* ISO 27001 A.8.8; SSDF RV.1, RV.2; EU CRA
+  Annex I Part II.
 - **DEP-08 (MUST) Open source licence, dependency licences known.** The licence of a public library
   (a private library: README, section 1) meets the OSI Open Source Definition or the FSF Free
   Software Definition (for example Apache-2.0), is kept in a `LICENSE` or `COPYING` file in the
