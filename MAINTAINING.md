@@ -239,3 +239,25 @@ Sources that are expected to change, and what to do when they do.
 `python3 tools/check.py`. It checks that ids are defined once, that checklists and the one-person
 profile match the requirements, that every id mentioned exists, that versions agree, and the line
 length. It does not check meaning or sources; that is the review of section 2.
+
+## 8. Protecting This Repository
+
+Neither set applies to this repository: it publishes requirement texts, not a component that other
+software builds on or software that people run, and its only code is `tools/check.py`, which runs
+in its own CI. Other repositories point their code agents to these texts, so a changed text could
+steer those agents. The repository therefore keeps these protections:
+
+- **CI.** The check workflow uses no third-party actions and a read-only token
+  (`.github/workflows/check.yml`). The repository holds no binaries and no secrets.
+- **References.** Other repositories refer to a full commit hash (D11), so moving a branch cannot
+  change the text they use.
+
+From version 1.0, when changes are proposed as merge requests, the owner also sets up:
+
+- branch protection on the main branch: no direct or force pushes, no deletion, and the `check`
+  status check required before a merge;
+- multi-factor authentication on every account with write access;
+- release tags that are never moved or deleted (README, "Versions"), which MAY be signed so that
+  users can check them.
+
+These are platform settings, so the owner makes them; agents only propose them (`AGENTS.md`).
