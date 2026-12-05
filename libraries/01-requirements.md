@@ -1,6 +1,6 @@
 # 01 Requirements for Libraries
 
-Part of the Secure Development Requirements for Libraries, version 0.11 (draft), 2026-11-29. Read
+Part of the Secure Development Requirements for Libraries, version 0.12 (draft), 2026-12-05. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -58,26 +58,39 @@ done once per repository; the section "The Person's Part" lists all of it.
   only when access changes. *Evidence:* the platform's access settings. *OSPS Level 1:*
   OSPS-AC-02.01. *Sources:* ISO 27001 A.5.15, A.5.18, A.8.2, A.8.4; OSPS Baseline (Access Control).
 - **SRC-03 (MUST) Multi-factor authentication.** Every account with write access to the repository,
-  the CI system or a package registry uses multi-factor authentication. *Who:* person, once.
-  *Evidence:* hosting platform setting. *OSPS Level 1:* OSPS-AC-01.01. *Sources:* ISO 27001 A.8.5;
-  OSPS Baseline (Access Control); SSDF PO.5.
-- **SRC-04 (MUST) Protected main branch.** The main branch, and any release branches, are protected:
-  no direct pushes, no force pushes, no deletion. Changes arrive only through a merge request whose
-  required checks passed: the tests (TST-01), secret scanning (SRC-08), the vulnerability scan
-  (DEP-05) and the review (SRC-05). Where all changes are pushed with one person's account, the
-  protection requires the review as a check, not as an approval, because the hosting platform does
-  not let an account approve its own merge request. *Who:* person, once. *Evidence:* branch
-  protection settings. *OSPS Level 1:* OSPS-AC-03.01, OSPS-AC-03.02. *Sources:* ISO 27001 A.8.4,
-  A.8.32; SSDF PS.1; OSPS Baseline (Access Control); SLSA source track.
-- **SRC-05 (MUST) Every change reviewed by another session.** Every change to the main branch is
-  reviewed before it is merged by a reviewer other than its author: a separate code agent session,
-  or a person. The review follows document 02, section 3, and checks correctness, security, the
+  the CI system or a package registry uses multi-factor authentication. Signing in to a registry
+  through a code-hosting account that uses multi-factor authentication meets this for the registry.
+  *Who:* person, once. *Evidence:* hosting platform setting. *OSPS Level 1:* OSPS-AC-01.01.
+  *Sources:* ISO 27001 A.8.5; OSPS Baseline (Access Control); SSDF PO.5.
+- **SRC-04 (MUST) Protected main branch.** The main branch, any release branches and any in-work
+  branches are protected: no direct pushes, no force pushes, no deletion. Changes arrive only
+  through a merge request whose required checks passed: the tests (TST-01), secret scanning
+  (SRC-08), the vulnerability scan (DEP-05) and the review (SRC-05). Where all changes are pushed
+  with one person's account, the protection requires the review as a check, not as an approval,
+  because the hosting platform does not let an account approve its own merge request. An in-work
+  branch (a branch where reviewed changes collect before they are merged into the main branch for a
+  release) has the same protection and required checks as the main branch, and no release is made
+  from it. *Who:* person, once. *Evidence:* branch protection settings. *OSPS Level 1:*
+  OSPS-AC-03.01, OSPS-AC-03.02. *Sources:* ISO 27001 A.8.4, A.8.32; SSDF PS.1; OSPS Baseline (Access
+  Control); SLSA source track.
+- **SRC-05 (MUST) Every change reviewed by another session.** Every change to a protected branch
+  (SRC-04) is reviewed before it is merged by a reviewer other than its author: a person, or a code
+  agent session of its own, started for the review. A sub-agent of the author's session is not a
+  separate session. The review follows document 02, section 3, and checks correctness, security, the
   public text rules (GOV-09, GOV-10) and that no check was weakened (AGT-06). Its result is recorded
-  on the merge request as a comment that names the reviewer (a person, or an agent session and its
-  model) and lists the findings and how each was answered, and is reported as the review check of
-  SRC-04, set as a result of the review and never by the session that wrote the change. A change to
-  CI workflows, to publishing or signing configuration, or to the agent instruction and permission
-  files is also approved by the person before it is merged. *Who:* agent; the person only for the
+  on the merge request as a comment that names the reviewer (a person, or an agent session by a link
+  or identifier, and its model) and the full hash of the commit reviewed, lists the findings and how
+  each was answered, and ends with the result: approve or changes requested. Where one account posts
+  both the change and the review, the platform cannot tell author and reviewer apart; the separation
+  then rests on this record and on the agent rules (AGT-05). The result is reported as the review
+  check of SRC-04, never by the session that wrote the change, in one of two ways: a status that the
+  review sets, or a required CI job that passes only when the latest review record from an account
+  with write access names the current head commit of the merge request and its result is approve
+  (adoption guide, "The Review Check"). Any new commit, including a merge from the target branch,
+  fails the check until it is reviewed. A change to CI workflows, to publishing or signing
+  configuration, or to the agent instruction and permission files is also approved by the person
+  before it reaches the main branch: on its own merge request, or on the merge request that brings
+  an in-work branch into the main branch for a release. *Who:* agent; the person only for the
   changes named in the last sentence. *Evidence:* review comments and check results on merge
   requests. *Sources:* ISO 27001 A.8.28, A.8.32; SSDF PW.7; IEC 62443-4-1 SI, SVV; ISO/IEC 20246.
 - **SRC-07 (MUST NOT) No secrets in repository or files.** Secrets MUST NOT be stored in the
@@ -118,16 +131,18 @@ done once per repository; the section "The Person's Part" lists all of it.
   dependencies, and that it exists under that exact name in the registry). The person approves each
   new direct runtime dependency, usually after reading the agent's check in the merge request; a new
   test-only or build-only dependency is approved by the review. *Who:* agent checks; the person
-  approves runtime dependencies (rare). *Evidence:* check and approval in the merge request.
-  *Sources:* ISO 27001 A.5.19, A.5.21; SSDF PW.4.1; OWASP SCVS; ISO/IEC 18974.
+  approves runtime dependencies (rare). *Evidence:* the check in the merge request, and the approval
+  there, or given elsewhere (for example in the agent conversation) and recorded in the merge
+  request with its date. *Sources:* ISO 27001 A.5.19, A.5.21; SSDF PW.4.1; OWASP SCVS; ISO/IEC
+  18974.
 - **DEP-05 (MUST) Vulnerability scanning.** All dependencies, direct and transitive, are scanned for
   known vulnerabilities on every change, as a check that must pass before a merge, and at least
-  weekly, against a public vulnerability database (for example OSV). A finding is fixed by an
-  update, or has a short recorded assessment that the library is not affected. An assessment has no
-  expiry date: it is checked again when the dependency is updated, when the advisory changes, or
-  when the library starts to use the affected code. *Who:* CI, set up once by an agent; agents
-  propose the updates. *Evidence:* scan results. *Sources:* ISO 27001 A.8.8; SSDF RV.1, RV.2; EU CRA
-  Annex I Part II.
+  weekly on the main branch, so that the code users get is scanned even when nothing changes,
+  against a public vulnerability database (for example OSV). A finding is fixed by an update, or has
+  a short recorded assessment that the library is not affected. An assessment has no expiry date: it
+  is checked again when the dependency is updated, when the advisory changes, or when the library
+  starts to use the affected code. *Who:* CI, set up once by an agent; agents propose the updates.
+  *Evidence:* scan results. *Sources:* ISO 27001 A.8.8; SSDF RV.1, RV.2; EU CRA Annex I Part II.
 - **DEP-08 (MUST) Open source licence, dependency licences known.** The licence of a public library
   (a private library: README, section 1) meets the OSI Open Source Definition or the FSF Free
   Software Definition (for example Apache-2.0), is kept in a `LICENSE` or `COPYING` file in the
@@ -137,10 +152,11 @@ done once per repository; the section "The Person's Part" lists all of it.
   *OSPS Level 1:* OSPS-LE-02.01, OSPS-LE-02.02, OSPS-LE-03.01, OSPS-LE-03.02. *Sources:* ISO 27001
   A.5.32; ISO/IEC 5230 (OpenChain); OSPS Baseline (Legal).
 - **DEP-09 (MUST) SBOM per release.** A software bill of materials (SBOM) in a standard format
-  (CycloneDX or SPDX) is produced by the build for every release and published with it. It lists all
-  components with name, version, supplier, licence, a unique identifier (for example a package URL)
-  and a hash. *Who:* CI, set up once by an agent. *Sources:* SSDF PS.3.2; EU CRA Annex I Part II
-  (1); BSI TR-03183-2; OWASP SCVS.
+  (CycloneDX or SPDX) is produced by the build for every release and published with it: with the
+  artefacts in the registry or, where the registry does not take SBOMs, with the release on the
+  hosting platform. It lists all components with name, version, supplier, licence, a unique
+  identifier (for example a package URL) and a hash. *Who:* CI, set up once by an agent. *Sources:*
+  SSDF PS.3.2; EU CRA Annex I Part II (1); BSI TR-03183-2; OWASP SCVS.
 
 ### Build and Publishing (BLD, LIB)
 
@@ -285,7 +301,7 @@ Everything else is done by agents or runs in CI. The adoption guide gives the st
   write (SRC-03).
 - Make the repository public, unless it is a private library (LIB-12).
 - Set CI token permissions to read-only by default (BLD-04).
-- Protect the main branch with the required checks (SRC-04).
+- Protect the main branch, and any in-work branches, with the required checks (SRC-04).
 - Turn on private vulnerability reporting (VUL-01), keep the issue tracker on (LIB-14), decide
   whether public contributions are accepted (LIB-15) and, where it is a platform setting, secret
   scanning (SRC-08).
@@ -298,7 +314,7 @@ Everything else is done by agents or runs in CI. The adoption guide gives the st
 
 - Approve a new direct runtime dependency (DEP-03).
 - Approve a change to CI workflows, publishing or signing configuration, or agent instructions and
-  permissions (SRC-05).
+  permissions, before it reaches the main branch (SRC-05).
 - Start a release (LIB-01).
 - Revoke and replace a secret that has leaked (SRC-08).
 - Handle a vulnerability report on a best-effort basis, and publish the advisory that an agent

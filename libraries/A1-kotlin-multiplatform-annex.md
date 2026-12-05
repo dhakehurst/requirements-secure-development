@@ -1,6 +1,6 @@
 # A1 Kotlin and Gradle Annex
 
-Part of the Secure Development Requirements for Libraries, version 0.11 (draft), 2026-11-29. Read
+Part of the Secure Development Requirements for Libraries, version 0.12 (draft), 2026-12-05. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -29,13 +29,15 @@ Where one is not followed, the requirement still has to be met another way.
   SHA-256 checksums (and PGP keys where the publisher signs) for every artefact, including plug-ins
   and their dependencies. The build fails on a missing or wrong checksum. Updating the file is part
   of the same reviewed change that updates the dependency, and is never done to make an unexplained
-  failure go away. *Implements:* DEP-02, AGT-06.
+  failure go away. The adoption guide gives the order of steps that regenerates the file correctly.
+  *Implements:* DEP-02, AGT-06.
 - **KMP-03 Repositories declared centrally.** Repositories are declared only in
   `settings.gradle.kts` (`dependencyResolutionManagement` with `repositoriesMode` set to fail on
   project repositories, and `pluginManagement`). Private or internal repositories use content
   filtering (`exclusiveContent` or `content { includeGroup(...) }`) so that a public repository
-  cannot supply an internal group name. `mavenLocal()` is not used in release builds. *Implements:*
-  DEP-01.
+  cannot supply an internal group name. `mavenLocal()` is not used in release builds; where a
+  snapshot build needs it (KMP-24), it is limited by content filtering to the other repository's
+  group. *Implements:* DEP-01.
 - **KMP-04 JavaScript and WebAssembly lock file.** *Multiplatform only.* The npm (or yarn) lock file
   that the Kotlin Gradle plug-in keeps for JS and wasm targets (in `kotlin-js-store/`) is committed,
   and the build is set to fail when the lock file does not match. npm packages are dependencies like
@@ -47,8 +49,10 @@ Where one is not followed, the requirement still has to be met another way.
   dependencies and the npm dependencies of JS and wasm targets (for example OSV-Scanner on the
   Gradle and npm lock files, or the OWASP Dependency-Check Gradle plug-in). *Implements:* DEP-05.
 - **KMP-08 SBOM covers all targets.** The SBOM is produced by the build (for example with the
-  CycloneDX Gradle plug-in) and includes the npm dependencies of JS and wasm targets.
-  *Implements:* DEP-09.
+  CycloneDX Gradle plug-in) and includes the npm dependencies of JS and wasm targets. The SBOM names
+  the supplier (check that the tool fills it in; some leave it empty unless it is set) and is
+  reproducible (KMP-11). Where the registry does not take SBOMs (for example the Gradle Plugin
+  Portal), it is attached to the release on the hosting platform (DEP-09). *Implements:* DEP-09.
 - **KMP-12 No secrets in Gradle files.** Credentials are not put in `gradle.properties`,
   `local.properties`, build scripts or start scripts in the repository. In CI they come from the CI
   system's protected secrets (for example as `ORG_GRADLE_PROJECT_` environment variables set by the
@@ -84,10 +88,13 @@ repository, and agents follow them unless there is a reason not to.
   02, section 5.
 - **KMP-11 Reproducible archives.** Archive tasks set `isPreserveFileTimestamps = false` and
   `isReproducibleFileOrder = true`, and build-time values (date, host, user) are not written into
-  artefacts. *Guidance:* document 02, section 8.
+  artefacts. SBOMs are reproducible as well: no random serial number, and the commit time as their
+  timestamp. A release dry run in CI that builds again from clean and compares every file shows it
+  (document 02, section 8). *Guidance:* document 02, section 8.
 - **KMP-14 Static analysis.** detekt (with its formatting rules or ktlint) runs in CI with a
   committed configuration and baseline (see the adoption guide), and CodeQL or an equivalent
-  security analyser runs on the JVM code. *Guidance:* document 02, section 3, 5.
+  security analyser runs on the JVM code. In a multiplatform module, where detekt reports no source,
+  its task is given the module's `src` directory. *Guidance:* document 02, section 3, 5.
 - **KMP-15 Safe serialisation.** kotlinx.serialization is used with explicit types. Polymorphic
   deserialisation of untrusted data accepts only a closed set of registered subclasses (sealed
   classes or an explicit serializers module). Java serialisation (`ObjectInputStream`) is not used
@@ -106,3 +113,9 @@ repository, and agents follow them unless there is a reason not to.
   multiplatform library, never code written in the repository. *Guidance:* document 02, section 5.
 - **KMP-20 Coverage and API documentation in the build.** Coverage is measured with Kover and API
   documentation is generated with Dokka. *Guidance:* document 02, section 7, 12.
+- **KMP-24 Builds that use another repository's snapshot.** Where a repository depends on an
+  unreleased snapshot of another repository of the same owner (a chain of snapshots), CI builds that
+  snapshot from the other repository's matching in-work branch and installs it into the runner's
+  local Maven repository. `mavenLocal()` is used only for snapshot builds and is limited to the
+  other repository's group (KMP-03); nothing is published, and a release build never uses it
+  (DEP-01, DEP-02). *Guidance:* document 02, section 8.

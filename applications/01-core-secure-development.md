@@ -1,6 +1,6 @@
 # 01 Core Secure Development Requirements
 
-Part of the Secure Development Requirements for Applications, version 0.9 (draft), 2026-11-29. Read
+Part of the Secure Development Requirements for Applications, version 0.10 (draft), 2026-12-05. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -124,26 +124,33 @@ apply as listed in the README.
   someone is given it or leaves the work. *Evidence:* access list and review date. *Sources:* ISO
   27001 A.5.15, A.5.18, A.8.2, A.8.4; OSPS Baseline (Access Control).
 - **SRC-03 (MUST) Multi-factor authentication.** Every account with write access to the repository,
-  the CI system or a package registry uses multi-factor authentication. *Evidence:* hosting platform
-  setting. *Sources:* ISO 27001 A.8.5; OSPS Baseline (Access Control); SSDF PO.5.
-- **SRC-04 (MUST) Protected branches.** The main branch and release branches are protected: no
-  direct pushes, no force pushes, no deletion; changes arrive only through a reviewed merge request
-  whose automated checks passed. Where all changes are pushed with one person's account, the
-  protection requires the review check of SRC-12 instead of an approval. *Evidence:* branch
-  protection settings. *Sources:* ISO 27001 A.8.4, A.8.32; SSDF PS.1; OSPS Baseline (Access
-  Control); SLSA source track.
+  the CI system or a package registry uses multi-factor authentication. Signing in to a registry
+  through a code-hosting account that uses multi-factor authentication meets this for the registry.
+  *Evidence:* hosting platform setting. *Sources:* ISO 27001 A.8.5; OSPS Baseline (Access Control);
+  SSDF PO.5.
+- **SRC-04 (MUST) Protected branches.** The main branch, release branches and in-work branches are
+  protected: no direct pushes, no force pushes, no deletion; changes arrive only through a reviewed
+  merge request whose automated checks passed. Where all changes are pushed with one person's
+  account, the protection requires the review check of SRC-12 instead of an approval. An in-work
+  branch (a branch where reviewed changes collect before they are merged into the main branch for a
+  release) has the same protection and required checks as the main branch, and no release is made
+  from it. *Evidence:* branch protection settings. *Sources:* ISO 27001 A.8.4, A.8.32; SSDF PS.1;
+  OSPS Baseline (Access Control); SLSA source track.
 - **SRC-05 (MUST) Every change reviewed by another session or person.** Every change to a protected
   branch, whether written by a person or by a code agent, is reviewed before it is merged, by a
   reviewer other than its author: a separate code agent session or a person (README, working model).
-  The review checks correctness and security, including the items in COD-01, and its result is
-  recorded as SRC-12 says. A change marked as a security change is also reviewed by a person
-  (CHG-02). *Evidence:* review records on merge requests. *Sources:* ISO 27001 A.8.28, A.8.32; SSDF
-  PW.7; IEC 62443-4-1 SI, SVV.
+  A sub-agent of the author's session is not a separate session. The review checks correctness and
+  security, including the items in COD-01, and its result is recorded as SRC-12 says. A change
+  marked as a security change is also reviewed by a person (CHG-02). *Evidence:* review records on
+  merge requests. *Sources:* ISO 27001 A.8.28, A.8.32; SSDF PW.7; IEC 62443-4-1 SI, SVV.
 - **SRC-06 (MUST) Person approves security settings.** Changes to security settings of the
   repository, the CI system or the release process (branch protection, access rights, signing keys,
   CI secrets, release workflows, agent permissions) are approved by a person, and SHOULD be approved
-  by a second person. Code agents MAY propose them but never make them (AGT-05). *Evidence:*
-  approval record or audit log. *Sources:* ISO 27001 A.5.3, A.8.32; IEC 62443-4-1 SM.
+  by a second person. Code agents MAY propose them but never make them (AGT-05). Where such a change
+  is made in a file of the repository (for example a release workflow or an agent permission file),
+  the approval MAY be given on the merge request that brings an in-work branch into the main branch,
+  before the change reaches the main branch (SRC-04). *Evidence:* approval record or audit log.
+  *Sources:* ISO 27001 A.5.3, A.8.32; IEC 62443-4-1 SM.
 - **SRC-07 (MUST NOT) No secrets in repository or files.** Secrets MUST NOT be stored in the
   repository, in its history, in build or start scripts, in configuration or environment files, in
   container images, in logs or in test data. Secrets come at run time from a secret manager, an
@@ -165,12 +172,18 @@ apply as listed in the README.
   A.8.33.
 - **SRC-12 (MUST) Review recorded as a required check.** The result of each review (SRC-05) is
   recorded on the merge request as a comment that names the reviewer (a person, or an agent session
-  and its model), lists the findings and says how each was answered. It is also reported as a status
-  check that branch protection requires (SRC-04). Where all changes are pushed with one person's
-  account, this required check takes the place of a required approval, because the hosting platform
-  does not let an account approve its own merge request. The check is set as a result of the review,
-  never by the session that wrote the change. *Evidence:* review comments and check results on merge
-  requests; branch protection settings. *Sources:* ISO 27001 A.8.32; SSDF PW.7; SLSA source track.
+  by a link or identifier, and its model) and the full hash of the commit reviewed, lists the
+  findings, says how each was answered, and ends with the result: approve or changes requested. It
+  is also reported as a check that branch protection requires (SRC-04): a status that the review
+  sets, or a required CI job that passes only when the latest review record from an account with
+  write access names the current head commit and its result is approve (adoption guide, "The Review
+  Check"). Any new commit fails the check until it is reviewed. Where all changes are pushed with
+  one person's account, this required check takes the place of a required approval, because the
+  hosting platform does not let an account approve its own merge request; the separation of author
+  and reviewer then rests on the review record and on the agent rules (AGT-05, AGT-15). The check is
+  set as a result of the review, never by the session that wrote the change. *Evidence:* review
+  comments and check results on merge requests; branch protection settings. *Sources:* ISO 27001
+  A.8.32; SSDF PW.7; SLSA source track.
 - **SRC-13 (MUST) Repository backed up.** A copy of the repository, with its full history, branches
   and tags, is kept outside the hosting platform and updated at least monthly, and restoring it is
   tried at least once a year. For an application maintained voluntarily, the copy is instead updated
@@ -247,15 +260,17 @@ apply as listed in the README.
   one maintainer where possible), known vulnerabilities, licence (DEP-08), and its own dependencies.
   The reviewing session or person checks it. The owner, or a person the owner names, approves each
   new direct runtime dependency; a new test-only or build-only dependency MAY be approved by the
-  review. *Evidence:* check and approval recorded in the merge request. *Sources:* ISO 27001 A.5.19,
-  A.5.21; SSDF PW.4.1; OWASP SCVS; ISO/IEC 18974.
+  review. *Evidence:* the check in the merge request, and the approval there, or given elsewhere
+  (for example in the agent conversation) and recorded in the merge request with its date.
+  *Sources:* ISO 27001 A.5.19, A.5.21; SSDF PW.4.1; OWASP SCVS; ISO/IEC 18974.
 - **DEP-04 (MUST) Few dependencies.** The number of dependencies is kept low: unused dependencies
   are removed, and a large dependency is not added for a small function. *Sources:* SSDF PW.4; EU
   CRA Annex I Part I.
 - **DEP-05 (MUST) Vulnerability scanning.** All dependencies (direct and transitive) are scanned for
   known vulnerabilities on every change, as a check that must pass before a merge, and at least
-  weekly, against a public vulnerability database (for example OSV or the NVD). *Evidence:* scan
-  results. *Sources:* ISO 27001 A.8.8; SSDF RV.1; EU CRA Annex I Part II.
+  weekly on the main branch, so that the code users get is scanned even when nothing changes,
+  against a public vulnerability database (for example OSV or the NVD). *Evidence:* scan results.
+  *Sources:* ISO 27001 A.8.8; SSDF RV.1; EU CRA Annex I Part II.
 - **DEP-06 (MUST) Dependency vulnerabilities fixed in time.** Known vulnerabilities in dependencies
   are fixed within the time limits of VUL-04 where they apply, otherwise on a best-effort basis
   (VUL-10), or have a recorded assessment that the software is not affected (for example a VEX
@@ -372,7 +387,8 @@ apply as listed in the README.
 - **CHG-02 (MUST) Security changes marked and checked.** A change that affects security (a trust
   boundary, authentication, authorisation, cryptography, secrets, data flows, dependencies, the
   build or the release process) is marked as such, its review checks it against the threat model,
-  and it is also reviewed by a person before it is merged. *Sources:* ISO 27001 A.8.32; SSDF PW.2.
+  and it is also reviewed by a person before it is merged into the main branch (it MAY first be
+  merged into an in-work branch, SRC-04). *Sources:* ISO 27001 A.8.32; SSDF PW.2.
 - **CHG-03 (MUST) Emergency changes reviewed afterwards.** Emergency changes (for example an urgent
   security fix) MAY be merged once the automated checks and the review check (SRC-12) have passed,
   before the person review that CHG-02 asks for. The person review follows before the next release,

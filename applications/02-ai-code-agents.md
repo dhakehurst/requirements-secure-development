@@ -1,6 +1,6 @@
 # 02 Development by AI Code Agents
 
-Part of the Secure Development Requirements for Applications, version 0.9 (draft), 2026-11-29. Read
+Part of the Secure Development Requirements for Applications, version 0.10 (draft), 2026-12-05. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -63,10 +63,10 @@ people, following the working model in the README.
   also stop and report when a requirement cannot be met, instead of working around it. *Sources:*
   ISO 27001 A.8.32; OWASP LLM03; OWASP Agentic ASI02.
 - **AGT-15 (MUST) Independent review session.** Code written by an agent is reviewed by a separate
-  agent session or a person, never by the session that wrote it (SRC-05). The reviewing session
-  starts from the change, its stated reason and these requirements, without the writing session's
-  conclusions, and reports its findings in the merge request (SRC-12). Findings it raises are fixed
-  or answered before merge. *Sources:* ISO/IEC 20246; SSDF PW.7.
+  agent session or a person, never by the session that wrote it or by a sub-agent of that session
+  (SRC-05). The reviewing session starts from the change, its stated reason and these requirements,
+  without the writing session's conclusions, and reports its findings in the merge request (SRC-12).
+  Findings it raises are fixed or answered before merge. *Sources:* ISO/IEC 20246; SSDF PW.7.
 - **AGT-16 (MUST) Agent configuration under control.** The repository's agent instruction files and
   agent permission settings (allowed commands, tools, network access) are kept in version control,
   and changes to them follow SRC-06. *Sources:* ISO 27001 A.8.9, A.8.32.

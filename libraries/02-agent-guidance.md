@@ -1,6 +1,6 @@
 # 02 Guidance for Code Agents
 
-Part of the Secure Development Requirements for Libraries, version 0.11 (draft), 2026-11-29. Read
+Part of the Secure Development Requirements for Libraries, version 0.12 (draft), 2026-12-05. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -40,6 +40,11 @@ them.
   cryptography, secrets, CI, publishing or dependencies.
 - **Mark agent work.** Commits made by an agent say so (for example a co-author line) and name the
   person who asked for the work.
+- **Questions go to the person in the conversation.** Ask the person in the agent conversation, one
+  question at a time, with the options and a recommendation; never in merge request or issue text,
+  where questions are missed and are public. Merge request text records decisions already made,
+  without private context (AGT-18). Ask again a question that is still open, rather than leaving it
+  in a list.
 - **Report rather than work around.** If a check fails and you cannot fix the cause, or a
   requirement cannot be met, stop and report it. Never weaken a check (AGT-06).
 - **Ask before anything that cannot be undone** or that reaches outside the repository: deleting
@@ -56,8 +61,9 @@ them.
 ## 3. Reviewing a Change
 
 The reviewing session is given the change, its stated reason, document 01 and this document, but not
-the reasoning of the session that wrote it. It reviews as if the author could be wrong in any way,
-and checks:
+the reasoning of the session that wrote it. It runs as a session of its own, started for the review;
+a sub-agent of the writing session shares that session's context and is not a separate session. It
+reviews as if the author could be wrong in any way, and checks:
 
 1. **Purpose**: the change does what its description says, and nothing else.
 2. **Correctness**: logic, edge cases (empty, very large, null, unusual characters, concurrency),
@@ -76,8 +82,12 @@ and checks:
 8. **Documentation**: API documentation, the README and the change log are updated where the change
    needs it.
 
-The review result lists each finding with its severity and a suggested fix. The writing session
-fixes or answers each finding before merge. The review then sets the review check (SRC-04, SRC-05).
+The review covers the exact head commit of the merge request. Its record (SRC-05) names the
+reviewer session and model and the full commit hash, lists each finding with its severity and a
+suggested fix, and ends with a line that gives the result: approve or changes requested. An approval
+with conditions is "changes requested". The writing session fixes or answers each finding before
+merge. A new commit needs a new review, which may cover only the new commits. The review then sets
+the review check, or starts again the CI job that reads the record (SRC-04, SRC-05).
 
 ## 4. Library Design
 
@@ -192,12 +202,24 @@ Also:
 
 - Keep the build scripted, from a clean checkout, with one documented command.
 - Keep build output reproducible where the tools allow it: no timestamps, host names or user names
-  in artefacts, stable file order in archives.
+  in artefacts, stable file order in archives, and SBOMs without a random serial number and with the
+  commit time as their timestamp.
 - Prepare each release as a merge request: version number, change log entry listing new features,
   changed behaviour, removed features, fixed faults and security fixes (with their identifiers where
   they exist). The person then starts the release (LIB-01).
-- Tag each release so that it can be traced to its commit. Build provenance (for example in the SLSA
-  format) is welcome where the platform makes it easy.
+- Take the release version from one place in the build (for example the version catalogue). The
+  release job refuses a snapshot version, and a version that already has a tag, a release (including
+  a draft) or an entry in the registry (LIB-03). It creates a draft release on the hosting platform
+  with the SBOMs and headings for changes and security fixes; the person completes and publishes it,
+  which creates the tag, so that each release can be traced to its commit.
+- Build provenance (for example in the SLSA format) is welcome. Create it in a separate job that
+  runs no build and holds only the attestation token, for the checksums of the files that were
+  published. The build job runs third-party code, so it keeps a read-only token and no attestation
+  token (BLD-04, BLD-06).
+- Add a release dry run as a required check on every change: it signs with a throwaway key,
+  publishes to a local directory, checks that every file is signed and has its SBOM, then builds
+  again from clean without caches and compares every file. It keeps the release path working between
+  releases and shows that the build is reproducible.
 - Keep a list of known problems that can cause wrong results, with the affected versions and any
   workaround. The change log lists every change to the results the library gives for the same input,
   so that users can judge whether a new version needs checking again.

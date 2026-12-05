@@ -1,6 +1,6 @@
 # Adoption Guide for Library Repositories
 
-Part of the Secure Development Requirements for Libraries, version 0.11 (draft), 2026-11-29. Read
+Part of the Secure Development Requirements for Libraries, version 0.12 (draft), 2026-12-05. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -45,8 +45,9 @@ repository's and the account's settings pages.
 8. Issue tracker turned on, for defect reports and public discussion (LIB-14).
 9. Decide whether public contributions are accepted; an agent writes the answer into
    `CONTRIBUTING.md` (LIB-15).
-10. Branch protection on the main branch, requiring the checks of SRC-04, with deletion blocked. Do
-    this after step 3 has added the checks, so that their names exist.
+10. Branch protection on the main branch and on any in-work branches (for example one rule for the
+    main branch and `inwork-*`), requiring the checks of SRC-04, with deletion and force pushes
+    blocked and no bypass. Do this after step 3 has added the checks, so that their names exist.
 
 ## Step 3: The Agents' Work
 
@@ -55,8 +56,9 @@ first so that the later changes are checked.
 
 - CI workflows that quote or validate values that others can set before using them (BLD-04).
 - CI workflow with the tests for every target (TST-01), secret scanning on every push and once over
-  the whole history (SRC-08), the vulnerability scan (DEP-05), and the review check (SRC-05). A
-  secret found in the history is reported to the person, who revokes and replaces it first.
+  the whole history (SRC-08), the vulnerability scan (DEP-05), and the review check (SRC-05; see
+  "The Review Check"). A secret found in the history is reported to the person, who revokes and
+  replaces it first.
 - Dependencies pinned and verified, CI actions pinned by commit hash, only trusted repositories
   (DEP-01, DEP-02).
 - SBOM produced by the build and published with each release (DEP-09).
@@ -71,9 +73,10 @@ first so that the later changes are checked.
 - Binaries removed from the repository, or, for a build tool wrapper, checked by CI (LIB-16).
 - A check that the library makes no hidden network calls, writes or telemetry (LIB-07).
 - Agent instruction file pointing to documents 01 and 02 and, for Kotlin, annex A1 (document 02,
-  section 1).
-- The checklist, with the set's version (GOV-03), and the OSPS Baseline Level 1 claim (README,
-  section 8).
+  section 1): for example an `AGENTS.md` that links the set at the full commit hash of GOV-03, never
+  a copy, and a `CLAUDE.md` that contains only `@AGENTS.md`, for agents that read that file.
+- The checklist (for example in `docs/security/compliance-checklist.md`), with the set's version
+  (GOV-03), and the OSPS Baseline Level 1 claim (README, section 8).
 - Existing findings of static analysis, linters and compiler warnings are recorded in a baseline
   file committed to the repository, so that CI fails only on new findings. The baseline may only
   shrink: a change that adds entries says why in the merge request, and the review checks it
@@ -99,6 +102,47 @@ dependencies and changes to CI, publishing or agent configuration; start release
 vulnerability reports on a best-effort basis and publish advisories; approve quarantined tests;
 set access when someone joins or leaves; and keep the issue tracker turned on. Everything else is
 done by agents and CI.
+
+## The Review Check
+
+Where the reviewing session can set a status on the merge request, the review sets the review check
+directly (SRC-05). Where it cannot (for example where an agent's access to the hosting platform
+refuses status and check writes), a required CI job is the review check instead:
+
+- The reviewer posts its record as a merge request comment that starts with a fixed heading (for
+  example `## Review record`). The record names the reviewer session (by a link or identifier) and
+  model and the full hash of the head commit it reviewed, lists each finding with its severity and a
+  fix, and ends with a last line that is exactly `Result: approve` or `Result: changes requested`.
+- The job reads the latest such comment from an account with write access, ignoring comments from
+  other accounts. It passes only if the record names the current head commit and its last line is
+  exactly `Result: approve`. Anything else fails, including an approval with conditions.
+- The job runs on every new commit, so a new commit, a merge from the target branch included, fails
+  until it is reviewed again. After posting a record, the reviewer starts the job again (for example
+  by re-running its failed run).
+- The job only reads: it has a read-only token, uses no secrets, and treats the comment text as data
+  that is never put into a shell command (BLD-04). It is changed only with the person's approval.
+
+Where all changes are posted with one account, the platform cannot tell the author from the
+reviewer. The separation then rests on the record naming the reviewer session, which is a session of
+its own and never a sub-agent of the writing session, and on the agent rules.
+
+## Kotlin: Regenerating Dependency Verification Data
+
+Regenerating `gradle/verification-metadata.xml` (annex A1, KMP-02) has traps that cost time:
+
+1. Write SHA-256 checksums first, refreshing what is cached, then add PGP verification, then trust
+   each key only for the group or component it signs, not for every artefact.
+2. A PGP-only pass writes no checksums for the artefacts whose signatures it checked, so the SHA-256
+   pass is still needed.
+3. A key that is in the keyring but not trusted for an artefact fails the build: trust it for that
+   component, or rely on the checksum.
+4. Gradle adds entries but does not remove entries that are no longer used. Remove them in the same
+   change, so that the file stays reviewable.
+5. Artefacts for other operating systems (for example the Node.js and Binaryen downloads of JS and
+   wasm targets) are not resolved on the computer that writes the file. Add their checksums by hand,
+   from the checksums their publishers publish.
+
+Check the option names in the Gradle documentation of the version in use.
 
 ## Prompts for the Agent
 

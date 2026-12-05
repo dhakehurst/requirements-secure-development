@@ -1,6 +1,6 @@
 # Secure Development Requirements for Libraries
 
-Version 0.11 (draft), 2026-11-29
+Version 0.12 (draft), 2026-12-05
 
 ## 1. Purpose
 
@@ -69,7 +69,7 @@ across versions: a requirement that is removed keeps its id unused.
    task, following documents 01 and 02.
 3. **A separate code agent session reviews the change** (SRC-05). It is given the change, its reason
    and these documents, not the reasoning of the session that wrote it. A session never reviews its
-   own change.
+   own change. A sub-agent of the writing session is not a separate session.
 4. **The person approves** only what document 01 names: new runtime dependencies, changes to CI,
    publishing or agent configuration, and quarantined tests. The person also starts releases,
    publishes advisories, and does the one-off settings. Document 01, "The Person's Part", lists all

@@ -1,6 +1,6 @@
 # Secure Development Requirements for Applications
 
-Version 0.9 (draft), 2026-11-29
+Version 0.10 (draft), 2026-12-05
 
 ## 1. Purpose
 
@@ -68,10 +68,11 @@ Development is assumed to be done mainly by code agents, directed by people:
    task, following these requirements.
 3. **A separate code agent session reviews the change.** It is given the change, its reason and
    these requirements, not the reasoning of the session that wrote it. A person MAY review instead
-   or as well. A session never reviews its own change. The result is recorded as a required check
-   (SRC-12). A change marked as a security change (CHG-02) is reviewed by a person as well, and the
-   owner reviews a sample of agent-reviewed changes each month, or before each release where the
-   application is maintained voluntarily (AGT-20).
+   or as well. A session never reviews its own change, and a sub-agent of the writing session is not
+   a separate session. The result is recorded as a required check (SRC-12). A change marked as a
+   security change (CHG-02) is reviewed by a person as well, and the owner reviews a sample of
+   agent-reviewed changes each month, or before each release where the application is maintained
+   voluntarily (AGT-20).
 4. **A person approves** anything that changes security settings of the repository, CI or release
    process (SRC-06), every release (BLD-09), every exception (GOV-05), and any step that cannot be
    undone (AGT-14).

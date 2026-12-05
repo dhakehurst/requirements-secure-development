@@ -148,7 +148,12 @@ them states the reason in its merge request, and updates this section.
   separate session or a person (SRC-05). Where one account pushes all changes, the review is
   recorded as a required status check, because hosting platforms do not let an account approve its
   own merge request. In the application set the person also reviews security-relevant changes
-  (CHG-02) and samples agent reviews (AGT-20).
+  (CHG-02) and samples agent reviews (AGT-20). Where an agent cannot set a status (for example where
+  its access to the platform refuses status writes), a required CI job that reads the review record
+  is the check, bound to the exact head commit and an exact result line, so that a conditional
+  approval or an outdated review does not pass. With one account, the platform cannot tell author
+  and reviewer apart, so the separation rests on the record naming the reviewer session and on the
+  agent rules; a sub-agent of the author shares its session and is not a separate one.
 - **D8 OSPS Baseline Level 1 for libraries, not Level 2.** The library set meets Level 1 (libraries
   README, section 8), so a library can claim it. Level 2 expects at least two maintainers and a
   response timeframe, which conflicts with D3 and D4.
@@ -191,6 +196,17 @@ them states the reason in its merge request, and updates this section.
   software has no expiry date; it is checked again on events (DEP-05, DEP-06). A fixed period is a
   time limit that a volunteer cannot promise, for the same reason as D4. Where support is offered
   commercially, the calendar periods apply.
+- **D17 In-work branches; the person approves on the release merge request.** Reviewed changes MAY
+  collect on an in-work branch that is protected like the main branch, and nothing is released from
+  it (SRC-04). The person's approval of changes to CI, publishing, signing and agent files (SRC-05;
+  in the application set SRC-06 and the person review of CHG-02) is then given once, on the merge
+  request that brings the in-work branch into the main branch, before the changes reach it. A trial
+  showed that approving each such change as it is made does not fit agents working on several
+  changes at once, and that one review by the person per release is easier to give with care. The
+  risk accepted is that such a change runs in CI on the in-work branch before the person has seen
+  it; publishing secrets are given only to the release job (BLD-04), which runs on the main branch
+  after the person's approval, and every change on the in-work branch has been reviewed by a
+  separate session.
 
 ## 5. Editing Rules
 

@@ -1,6 +1,6 @@
 # Adoption Guide for Existing Repositories
 
-Part of the Secure Development Requirements for Applications, version 0.9 (draft), 2026-11-29. Read
+Part of the Secure Development Requirements for Applications, version 0.10 (draft), 2026-12-05. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -44,11 +44,13 @@ output is the filled-in checklist, the exceptions, and a list of proposed tasks 
 These need little code and close the most common gaps. Each is a separate reviewed change.
 
 - Owner named, `SECURITY.md` with a reporting channel and support statement (GOV-01, VUL-01).
-- Agent instruction file that points to these requirements (AGT-01).
+- Agent instruction file that points to these requirements (AGT-01): for example an `AGENTS.md` that
+  links the documents at the full commit hash of GOV-03, never a copy, and a `CLAUDE.md` that
+  contains only `@AGENTS.md`, for agents that read that file.
 - Branch protection, multi-factor sign-in, least-privilege access and CI token rights (SRC-02 to
-  SRC-04, BLD-04), with the review recorded as a required check (SRC-12). Done by the owner
-  (SRC-06). Check first that the hosting plan provides them (see "Private Repositories and Hosting
-  Plans").
+  SRC-04, BLD-04), with the review recorded as a required check (SRC-12; see "The Review Check"), on
+  the main branch and on any in-work branches. Done by the owner (SRC-06). Check first that the
+  hosting plan provides them (see "Private Repositories and Hosting Plans").
 - Secret scanning on every push, and once over the whole history. Any secret found is revoked and
   replaced first (SRC-07, SRC-08).
 - Dependency versions pinned and verified, CI actions pinned by commit hash (DEP-02).
@@ -176,4 +178,48 @@ README: one session writes the change, a separate session reviews it, and the ow
 anything that changes security settings or makes a release. Keep changes small: one quick win or one
 catch-up task per merge request.
 
+The reviewing session is a session of its own, never a sub-agent of the writing session. Agents
+ask the owner questions in the conversation, one at a time, not in merge request text, which
+records only decisions already made (AGT-18).
 
+## The Review Check
+
+Where the reviewing session can set a status on the merge request, the review sets the review check
+directly (SRC-12). Where it cannot (for example where an agent's access to the hosting platform
+refuses status and check writes), a required CI job is the review check instead:
+
+- The reviewer posts its record as a merge request comment that starts with a fixed heading (for
+  example `## Review record`). The record names the reviewer session (by a link or identifier) and
+  model and the full hash of the head commit it reviewed, lists each finding with its severity and a
+  fix, and ends with a last line that is exactly `Result: approve` or `Result: changes requested`.
+- The job reads the latest such comment from an account with write access, ignoring comments from
+  other accounts. It passes only if the record names the current head commit and its last line is
+  exactly `Result: approve`. Anything else fails, including an approval with conditions.
+- The job runs on every new commit, so a new commit, a merge from the target branch included, fails
+  until it is reviewed again. After posting a record, the reviewer starts the job again (for example
+  by re-running its failed run).
+- The job only reads: it has a read-only token, uses no secrets, and treats the comment text as data
+  that is never put into a shell command (BLD-04). It is changed only with the person's
+  approval (SRC-06).
+
+Where all changes are posted with one account, the platform cannot tell the author from the
+reviewer. The separation then rests on the record naming the reviewer session, which is a session of
+its own and never a sub-agent of the writing session, and on the agent rules.
+
+## Kotlin: Regenerating Dependency Verification Data
+
+Regenerating `gradle/verification-metadata.xml` (annex A1, KMP-02) has traps that cost time:
+
+1. Write SHA-256 checksums first, refreshing what is cached, then add PGP verification, then trust
+   each key only for the group or component it signs, not for every artefact.
+2. A PGP-only pass writes no checksums for the artefacts whose signatures it checked, so the SHA-256
+   pass is still needed.
+3. A key that is in the keyring but not trusted for an artefact fails the build: trust it for that
+   component, or rely on the checksum.
+4. Gradle adds entries but does not remove entries that are no longer used. Remove them in the same
+   change, so that the file stays reviewable.
+5. Artefacts for other operating systems (for example the Node.js and Binaryen downloads of JS and
+   wasm targets) are not resolved on the computer that writes the file. Add their checksums by hand,
+   from the checksums their publishers publish.
+
+Check the option names in the Gradle documentation of the version in use.

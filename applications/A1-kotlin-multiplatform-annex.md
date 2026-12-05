@@ -1,6 +1,6 @@
 # A1 Kotlin and Gradle Annex
 
-Part of the Secure Development Requirements for Applications, version 0.9 (draft), 2026-11-29. Read
+Part of the Secure Development Requirements for Applications, version 0.10 (draft), 2026-12-05. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -32,13 +32,15 @@ version, and check that a named option still exists in that version before relyi
   with SHA-256 checksums (and PGP keys where the publisher signs) for every artefact, including
   plug-ins and their dependencies. The build fails on a missing or wrong checksum. Updating the file
   is part of the same reviewed change that updates the dependency, and is never done to make an
-  unexplained failure go away. *Implements:* DEP-02, AGT-06.
+  unexplained failure go away. The adoption guide gives the order of steps that regenerates the file
+  correctly. *Implements:* DEP-02, AGT-06.
 - **KMP-03 (MUST) Repositories declared centrally.** Repositories are declared only in
   `settings.gradle.kts` (`dependencyResolutionManagement` with `repositoriesMode` set to fail on
   project repositories, and `pluginManagement`). Private or internal repositories use content
   filtering (`exclusiveContent` or `content { includeGroup(...) }`) so that a public repository
-  cannot supply an internal group name. `mavenLocal()` is not used in release builds. *Implements:*
-  DEP-01, DEP-07.
+  cannot supply an internal group name. `mavenLocal()` is not used in release builds; where a
+  snapshot build needs it (KMP-24), it is limited by content filtering to the other repository's
+  group. *Implements:* DEP-01, DEP-07.
 - **KMP-04 (MUST) JavaScript and WebAssembly lock file.** *Multiplatform only.* The npm (or yarn)
   lock file that the Kotlin Gradle plug-in keeps for JS and wasm targets (in `kotlin-js-store/`) is
   committed, and the build is set to fail when the lock file does not match. npm packages are
@@ -54,7 +56,10 @@ version, and check that a named option still exists in that version before relyi
   Gradle and npm lock files, or the OWASP Dependency-Check Gradle plug-in). *Implements:* DEP-05.
 - **KMP-08 (MUST) SBOM covers all targets.** The SBOM is produced by the build (for example with the
   CycloneDX Gradle plug-in) and includes the npm dependencies of JS and wasm targets and, for
-  applications, the bundled Java runtime. *Implements:* DEP-09.
+  applications, the bundled Java runtime. The SBOM names the supplier (check that the tool fills it
+  in; some leave it empty unless it is set) and is reproducible (KMP-11). Where the registry does
+  not take SBOMs (for example the Gradle Plugin Portal), it is attached to the release on the
+  hosting platform (DEP-09). *Implements:* DEP-09.
 
 ### Build
 
@@ -66,7 +71,9 @@ version, and check that a named option still exists in that version before relyi
   than COD-08, which allows the rule to apply to new code only. *Implements:* COD-08.
 - **KMP-11 (SHOULD) Reproducible archives.** Archive tasks set `isPreserveFileTimestamps = false`
   and `isReproducibleFileOrder = true`, and build-time values (date, host, user) are not written
-  into artefacts. *Implements:* BLD-08.
+  into artefacts. SBOMs are reproducible as well: no random serial number, and the commit time as
+  their timestamp. A release dry run in CI that builds again from clean and compares every file
+  shows it (document 02, section 8). *Implements:* BLD-08.
 - **KMP-12 (MUST NOT) No secrets in Gradle files.** Credentials are not put in `gradle.properties`,
   `local.properties`, build scripts or start scripts in the repository. In CI they come from the CI
   system's protected secrets (for example as `ORG_GRADLE_PROJECT_` environment variables set by the
@@ -75,12 +82,19 @@ version, and check that a named option still exists in that version before relyi
 - **KMP-13 (MUST) CI runs every target.** CI runs the tests of every supported target (for example
   `jvmTest`, `jsTest`, `wasmJsTest`, native test tasks), not only the JVM. *Implements:* TST-01,
   QPL-03.
+- **KMP-24 (MAY) Builds that use another repository's snapshot.** Where a repository depends on an
+  unreleased snapshot of another repository of the same owner (a chain of snapshots), CI builds that
+  snapshot from the other repository's matching in-work branch and installs it into the runner's
+  local Maven repository. `mavenLocal()` is used only for snapshot builds and is limited to the
+  other repository's group (KMP-03); nothing is published, and a release build never uses it
+  (DEP-01, DEP-02). *Implements:* DEP-01, DEP-02.
 
 ### Code
 
 - **KMP-14 (MUST) Static analysis.** detekt (with its formatting rules or ktlint) runs in CI with a
   committed configuration and baseline (see the adoption guide), and CodeQL or an equivalent
-  security analyser runs on the JVM code. *Implements:* COD-08, TST-03, QCR-01.
+  security analyser runs on the JVM code. In a multiplatform module, where detekt reports no source,
+  its task is given the module's `src` directory. *Implements:* COD-08, TST-03, QCR-01.
 - **KMP-15 (MUST) Safe serialisation.** kotlinx.serialization is used with explicit types.
   Polymorphic deserialisation of untrusted data accepts only a closed set of registered subclasses
   (sealed classes or an explicit serializers module). Java serialisation (`ObjectInputStream`) is
@@ -141,3 +155,4 @@ evidence column follows GOV-09: status, public links and target dates only.
 | KMP-20 | SHOULD | Coverage and API documentation in the build | | |
 | KMP-22 | MUST | Desktop packages signed | | |
 | KMP-23 | MUST | Web targets hosted safely | | |
+| KMP-24 | MAY | Builds that use another repository's snapshot | | |
