@@ -143,7 +143,9 @@ them states the reason in its merge request, and updates this section.
   README says libraries are not developed to a functional safety standard.
 - **D6 Public compliance, private gaps.** A public repository shows its checklist with status,
   public evidence and target dates only. Reasons for gaps, accepted risks and unfixed
-  vulnerabilities are kept in a private record (GOV-09, GOV-10).
+  vulnerabilities are kept in a private record (GOV-09, GOV-10). The private record is a private
+  repository (README of each set, section 5), and its name and location are never written in public,
+  because even its name tells others where to look.
 - **D7 Review by another agent session, recorded as a check.** Every change is reviewed by a
   separate session or a person (SRC-05). Where one account pushes all changes, the review is
   recorded as a required status check, because hosting platforms do not let an account approve its

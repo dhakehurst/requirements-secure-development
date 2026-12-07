@@ -1,6 +1,6 @@
 # Secure Development Requirements for Applications
 
-Version 0.11 (draft), 2026-12-07
+Version 0.12 (draft), 2026-12-07
 
 ## 1. Purpose
 
@@ -102,6 +102,33 @@ short:
 
 Where a repository is first brought into line (adoption guide), it SHOULD complete the quick wins
 before it first publishes its checklist, so that the public record starts with few open items.
+
+### The Private Record
+
+The private record holds what a public repository must not show (GOV-09 to GOV-11,
+DES-07, VUL-09, AGT-18). It holds:
+
+- the gap assessment and the task list from the adoption (adoption guide);
+- the exceptions (GOV-05) and threats without a measure yet (DES-07);
+- where the backup is kept (SRC-13), and other details that the requirements say are kept
+  there in a public repository;
+- the reason, the risk and the plan for each open item, and the reason for each "n/a" that is not
+  obvious from the requirement;
+- assessments of vulnerability reports and fixes that are not yet public, where the hosting
+  platform's private security advisories do not hold them (VUL-09);
+- decisions whose reasons carry private context; the public text records only the decision
+  (AGT-18);
+- any other detail that these documents send to it.
+
+It is kept in a private repository that the owner controls. One private repository MAY hold the
+records of all of the owner's repositories, with a folder for each. Only the owner and the agent
+sessions that work on the public repository have access (SRC-02), every account with access uses
+multi-factor authentication (SRC-03), and it holds no secrets (SRC-07). Agent sessions that work on
+the public repository MAY read and write it, and never copy from it into public text (AGT-18). Its
+name and location are not written in any public repository, issue, merge request or commit message
+(GOV-09); the public checklist says only that reasons are kept privately. The owner shows it on
+request to someone with a need to see it, for example an auditor, or a user who has to assess a
+risk.
 
 ## 6. Terms
 

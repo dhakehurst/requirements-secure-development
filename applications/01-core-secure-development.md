@@ -1,6 +1,6 @@
 # 01 Core Secure Development Requirements
 
-Part of the Secure Development Requirements for Applications, version 0.11 (draft), 2026-12-07. Read
+Part of the Secure Development Requirements for Applications, version 0.12 (draft), 2026-12-07. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -64,10 +64,10 @@ apply as listed in the README.
   could be used), vulnerability details before the fix is released (VUL-09), names of people other
   than public maintainer handles, contact details other than the security contact, internal host
   names or network details, names of secrets, account or key identifiers, or which customers,
-  programmes or organisations use the software. For a MUST that is not met, the public line says
-  only "exception recorded" and the target date; the exception itself (GOV-05) is kept in a private
-  record (for example a private repository, or the hosting platform's private security advisories)
-  and is shown to auditors on request. *Sources:* ISO 27001 A.5.12, A.5.14, A.8.12; ISO/IEC 29147.
+  programmes or organisations use the software, or the name or location of the private record. For a
+  MUST that is not met, the public line says only "exception recorded" and the target date; the
+  exception itself (GOV-05) is kept in the private record (README, section 5) and is shown to
+  auditors on request. *Sources:* ISO 27001 A.5.12, A.5.14, A.8.12; ISO/IEC 29147.
 - **GOV-10 (MUST) No user or sector information in public repositories.** Public repositories,
   including documents, examples, test data, issue templates and agent instruction files, do not name
   customers, programmes, sectors or organisations that use the software, unless that user has agreed

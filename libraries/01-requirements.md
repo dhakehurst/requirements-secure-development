@@ -1,6 +1,6 @@
 # 01 Requirements for Libraries
 
-Part of the Secure Development Requirements for Libraries, version 0.13 (draft), 2026-12-07. Read
+Part of the Secure Development Requirements for Libraries, version 0.14 (draft), 2026-12-07. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -38,10 +38,11 @@ done once per repository; the section "The Person's Part" lists all of it.
   missing, where, or how it could be used), vulnerability details before the fix is released
   (VUL-09), names of people other than public maintainer handles, contact details other than the
   security contact, internal host names or network details, names of secrets, account or key
-  identifiers, or which customers, programmes or organisations use the software. For a requirement
-  that is not met, the public line says only "not met" and a target date; the reason and the plan
-  are kept in a private record (README, section 3). *Who:* agent writes it; the person agrees it
-  when it is first published. *Sources:* ISO 27001 A.5.12, A.5.14, A.8.12; ISO/IEC 29147.
+  identifiers, or which customers, programmes or organisations use the software, or the name or
+  location of the private record. For a requirement that is not met, the public line says only "not
+  met" and a target date; the reason and the plan are kept in the private record (README, section
+  5). *Who:* agent writes it; the person agrees it when it is first published. *Sources:* ISO 27001
+  A.5.12, A.5.14, A.8.12; ISO/IEC 29147.
 - **GOV-10 (MUST) No user or sector information in public repositories.** Public repositories,
   including documents, examples, test data, issue templates and agent instruction files, do not name
   customers, programmes, sectors or organisations that use the software, unless that user has agreed

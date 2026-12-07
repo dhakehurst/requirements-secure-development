@@ -1,6 +1,6 @@
 # Adoption Guide for Existing Repositories
 
-Part of the Secure Development Requirements for Applications, version 0.11 (draft), 2026-12-07. Read
+Part of the Secure Development Requirements for Applications, version 0.12 (draft), 2026-12-07. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -16,6 +16,11 @@ on work as in stage 3: they meet the requirements from the first commit. They ne
 no catch-up work.
 
 ## Stage 1: Gap Assessment
+
+For a public repository, the owner first sets up the private record (README, section 5): a
+private repository, or a folder for this repository in an existing one, with access only for the
+owner and the agent sessions that work here. Its name is never written in
+public.
 
 1. Decide which documents apply (README, section 2), and whether a profile is used (the one-person
    profile), and record it (GOV-03).

@@ -1,6 +1,6 @@
 # Adoption Guide for Library Repositories
 
-Part of the Secure Development Requirements for Libraries, version 0.13 (draft), 2026-12-07. Read
+Part of the Secure Development Requirements for Libraries, version 0.14 (draft), 2026-12-07. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -48,6 +48,9 @@ repository's and the account's settings pages.
 10. Branch protection on the main branch and on any in-work branches (for example one rule for the
     main branch and `inwork-*`), requiring the checks of SRC-04, with deletion and force pushes
     blocked and no bypass. Do this after step 3 has added the checks, so that their names exist.
+11. A private repository for the private record (README, section 5), or a folder for this repository
+    in an existing one, with access only for the person and the agent sessions that work here. Its
+    name is never written in public. Do this first, since step 1 writes to it.
 
 ## Step 3: The Agents' Work
 
