@@ -1,6 +1,6 @@
 # A1 Kotlin and Gradle Annex
 
-Part of the Secure Development Requirements for Applications, version 0.10 (draft), 2026-12-05. Read
+Part of the Secure Development Requirements for Applications, version 0.11 (draft), 2026-12-07. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -80,8 +80,9 @@ version, and check that a named option still exists in that version before relyi
   CI job); on a developer computer from the user's own Gradle home or a key store, never from a file
   in the repository. *Implements:* SRC-07.
 - **KMP-13 (MUST) CI runs every target.** CI runs the tests of every supported target (for example
-  `jvmTest`, `jsTest`, `wasmJsTest`, native test tasks), not only the JVM. *Implements:* TST-01,
-  QPL-03.
+  `jvmTest`, `jsTest`, `wasmJsTest`, native test tasks), not only the JVM, in every module. The
+  task `allTests` runs only the tests of multiplatform modules, so in a build that also has
+  JVM-only modules CI also runs their `test` tasks, or runs `check`. *Implements:* TST-01, QPL-03.
 - **KMP-24 (MAY) Builds that use another repository's snapshot.** Where a repository depends on an
   unreleased snapshot of another repository of the same owner (a chain of snapshots), CI builds that
   snapshot from the other repository's matching in-work branch and installs it into the runner's

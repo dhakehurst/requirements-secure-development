@@ -1,6 +1,6 @@
 # Adoption Guide for Library Repositories
 
-Part of the Secure Development Requirements for Libraries, version 0.12 (draft), 2026-12-05. Read
+Part of the Secure Development Requirements for Libraries, version 0.13 (draft), 2026-12-07. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -55,10 +55,13 @@ Each item is a separate, reviewed change. Agents MAY do them in any order, but t
 first so that the later changes are checked.
 
 - CI workflows that quote or validate values that others can set before using them (BLD-04).
-- CI workflow with the tests for every target (TST-01), secret scanning on every push and once over
-  the whole history (SRC-08), the vulnerability scan (DEP-05), and the review check (SRC-05; see
-  "The Review Check"). A secret found in the history is reported to the person, who revokes and
-  replaces it first.
+- CI workflow with the tests for every target and every module (TST-01), secret scanning on every
+  push and once over the whole history (SRC-08), the vulnerability scan (DEP-05), and the review
+  check (SRC-05; see "The Review Check"). A secret found in the history is reported to the person,
+  who revokes and replaces it first.
+- For a build tool plug-in or a compiler plug-in: the supported versions of the build tool and the
+  compiler stated in the user guide, and functional tests in CI that apply the plug-in in a real
+  build with the lowest and the highest of them (TST-01, LIB-13; for Kotlin, A1 KMP-13).
 - Dependencies pinned and verified, CI actions pinned by commit hash, only trusted repositories
   (DEP-01, DEP-02).
 - SBOM produced by the build and published with each release (DEP-09).
@@ -94,6 +97,21 @@ on, and improve existing code when they work on it.
 When the items of steps 2 and 3 are done, the person agrees the checklist and an agent commits it
 (GOV-09). Anything still not met is "not met" with a target date, and its reason stays in the
 private record.
+
+## Adopting on an In-Work Branch
+
+Where the adoption is done on an in-work branch (SRC-04), users see none of it until the release
+that brings it into the main branch:
+
+- The hosting platform shows the security policy and the checklist of the main branch, and runs
+  scheduled workflows (for example the weekly vulnerability scan of DEP-05) from the main branch
+  only. They take effect when the in-work branch is merged into it.
+- Requirements met by a release (DEP-09, BLD-06, LIB-01, LIB-03, and LIB-13 "after each release")
+  cannot be met before the first release made with them.
+
+Until then, the checklist names the branch it was checked against, and the requirements above are
+"partly", with the first release as the target date. The OSPS Baseline Level 1 claim is made at
+that release. The first release after the adoption is made soon, so that users get it.
 
 ## After Adoption
 

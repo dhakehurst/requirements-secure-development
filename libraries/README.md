@@ -1,6 +1,6 @@
 # Secure Development Requirements for Libraries
 
-Version 0.12 (draft), 2026-12-05
+Version 0.13 (draft), 2026-12-07
 
 ## 1. Purpose
 

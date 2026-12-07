@@ -1,6 +1,6 @@
 # Secure Development Requirements for Applications
 
-Version 0.10 (draft), 2026-12-05
+Version 0.11 (draft), 2026-12-07
 
 ## 1. Purpose
 

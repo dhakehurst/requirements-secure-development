@@ -1,6 +1,6 @@
 # Adoption Guide for Existing Repositories
 
-Part of the Secure Development Requirements for Applications, version 0.10 (draft), 2026-12-05. Read
+Part of the Secure Development Requirements for Applications, version 0.11 (draft), 2026-12-07. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -169,6 +169,16 @@ checklist and exceptions as items are met.
 - **Once, looking back**: the secret scan of the whole history (SRC-08), the check that the
   repository holds no sensitive data (SRC-11), the licence check of existing dependencies and copied
   code (DEP-08, DEP-11).
+
+## Adopting on an In-Work Branch
+
+Where the adoption is done on an in-work branch (SRC-04), users see none of it until the release
+that brings it into the main branch. The hosting platform shows the security policy (VUL-01) and
+the checklist of the main branch, and runs scheduled workflows (for example the weekly
+vulnerability scan of DEP-05) from the main branch only. Requirements met by a release (DEP-09,
+BLD-06, BLD-07) cannot be met before the first release made with them. Until then, the checklist
+names the branch it was checked against, and those requirements are "partly", with the first
+release as the target date.
 
 ## Working With Code Agents
 
