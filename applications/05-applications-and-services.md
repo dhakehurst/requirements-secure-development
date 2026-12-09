@@ -146,9 +146,10 @@ A SHOULD that is not met needs a short recorded reason (README, section 3).
 - **APP-11 (SHOULD) Penetration test.** A penetration test or an independent security review is done
   before the first release to a wider group of users and after major changes to the architecture.
   *Sources:* ISO 27001 A.8.29; SAMM Verification.
-- **APP-12 (SHOULD) Web security headers.** Web interfaces use the browser security headers that
-  apply (content security policy, frame protection, strict transport security) and protect against
-  cross-site request forgery. *Sources:* ASVS 5.0 (Web Frontend Security); OWASP Top 10.
+- **APP-12 (MUST) Web security headers.** Web interfaces use the browser security headers that apply
+  (content security policy, frame protection, strict transport security), protect against cross-site
+  request forgery, and allow cross-origin requests (CORS) only from a fixed list of trusted origins,
+  never from any origin. *Sources:* ASVS 5.0 (Web Frontend Security); OWASP Top 10.
 
 ## Checklist
 
@@ -169,4 +170,4 @@ evidence column follows GOV-09: status, public links and target dates only.
 | APP-09 | MUST | External programs, connections and writes stated | | |
 | APP-10 | MUST | Hardened containers and deployments | | |
 | APP-11 | SHOULD | Penetration test | | |
-| APP-12 | SHOULD | Web security headers | | |
+| APP-12 | MUST | Web security headers | | |

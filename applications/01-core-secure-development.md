@@ -81,10 +81,13 @@ apply as listed in the README.
 ### Security Requirements and Design (DES)
 
 - **DES-01 (MUST) Security requirements written.** The security requirements of the software are
-  written down: what it protects (data and functions), against whom, and what it must not allow.
-  They are derived from the classification of the data the software handles and from GOV-07.
-  *Evidence:* security requirements document or section. *Sources:* ISO 27001 A.8.26; SSDF PO.1,
-  PW.1; ASVS 5.0 (as a source of requirements); IEC 62443-4-1 SR; ISO/IEC 27034.
+  written down: what it protects (data and functions), against whom, and what it must not allow, for
+  data while it is processed, while it is sent and while it is stored. They are derived from the
+  classification of the data the software handles and from GOV-07, and they follow the current state
+  of the art (for example ASVS 5.0, APP-01). The owner approves them, and each later change to them.
+  *Evidence:* security requirements document or section, with the date of the owner's approval.
+  *Sources:* ISO 27001 A.8.26; SSDF PO.1, PW.1; ASVS 5.0 (as a source of requirements); IEC
+  62443-4-1 SR; ISO/IEC 27034.
 - **DES-02 (MUST) Threat model.** A threat model exists for the software: its parts, the data flows
   between them, the trust boundaries, the threats to each, and the measures against them. It MAY be
   short (one page and one diagram) for small components. *Evidence:* threat model in the repository.

@@ -123,8 +123,8 @@ version, and check that a named option still exists in that version before relyi
   security fixes. *Implements:* APP-08, DEP-06.
 - **KMP-23 (MUST) Web targets hosted safely.** JS and wasm applications served from a web server use
   a content security policy and the other headers of APP-12, and do not load scripts from other
-  origins unless they are pinned with subresource integrity. This is stricter than APP-12, which is
-  a SHOULD. *Implements:* APP-12, DEP-02.
+  origins unless they are pinned with subresource integrity. This is stricter than APP-12.
+  *Implements:* APP-12, DEP-02.
 
 ## Checklist
 
