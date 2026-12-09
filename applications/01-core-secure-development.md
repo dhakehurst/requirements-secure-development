@@ -440,6 +440,11 @@ apply as listed in the README.
   before the person review that CHG-02 asks for. The person review follows before the next release,
   or within five working days where support for the application is offered commercially, and the
   reason is recorded. *Sources:* ISO 27001 A.8.32.
+- **CHG-04 (MUST) Operating rules followed for updates.** Where the software runs in an
+  organisation's production environment, an update of it follows that organisation's rules for
+  changing systems in operation (for example announcement, maintenance window, approval and a way
+  back to the previous version), in addition to these documents. *Evidence:* the rules referenced in
+  GOV-02; the record of each update. *Sources:* ISO 27001 A.8.32, A.5.37.
 
 ### Vulnerability Management and Incidents (VUL)
 
@@ -600,6 +605,7 @@ evidence column follows GOV-09: status, public links and target dates only.
 | TST-10 | MUST | Dynamic scan of running web interfaces | | |
 | CHG-02 | MUST | Security changes marked and checked | | |
 | CHG-03 | MUST | Emergency changes reviewed afterwards | | |
+| CHG-04 | MUST | Operating rules followed for updates | | |
 | VUL-01 | MUST | Security policy | | |
 | VUL-02 | MUST | Reports acknowledged and assessed | | |
 | VUL-03 | MUST | Vulnerabilities tracked | | |
