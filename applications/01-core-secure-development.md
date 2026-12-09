@@ -313,9 +313,13 @@ apply as listed in the README.
   (CycloneDX or SPDX) is produced by the build for every release and kept with it. It lists all
   components with name, version, supplier, licence and a unique identifier (for example a package
   URL) and a hash. *Sources:* SSDF PS.3.2; EU CRA Annex I Part II (1); BSI TR-03183-2; OWASP SCVS.
-- **DEP-10 (SHOULD) Automated dependency updates.** Dependency updates are automated (for example a
-  bot that proposes update merge requests), and dependencies are kept within supported versions.
-  *Sources:* SSDF RV.1; OSPS Baseline (Vulnerability Management).
+- **DEP-10 (MUST) Dependencies kept up to date, updates assessed.** Dependencies are checked for new
+  versions at least weekly (for an application maintained voluntarily without an automated check:
+  before each release), and are kept within versions that receive security fixes. Updates SHOULD be
+  automated (for example a bot that proposes update merge requests). Each update is assessed again
+  before it is merged: what changed, new or removed transitive dependencies, a changed licence or
+  maintainer, and known vulnerabilities (DEP-05). *Evidence:* the assessment in the merge request of
+  the update. *Sources:* SSDF RV.1; OSPS Baseline (Vulnerability Management).
 - **DEP-11 (MUST) Copied code recorded.** Code copied from elsewhere (snippets, vendored files) is
   recorded with its source, version and licence, and is treated as a dependency. Agent-written code
   that reproduces a recognisable piece of existing code is treated as copied code. *Sources:* ISO
@@ -557,7 +561,7 @@ evidence column follows GOV-09: status, public links and target dates only.
 | DEP-07 | MUST | No snapshot dependencies in releases | | |
 | DEP-08 | MUST | Licences known and notices delivered | | |
 | DEP-09 | MUST | SBOM per release | | |
-| DEP-10 | SHOULD | Automated dependency updates | | |
+| DEP-10 | MUST | Dependencies kept up to date, updates assessed | | |
 | DEP-11 | MUST | Copied code recorded | | |
 | DEP-12 | MUST | Upstream dependencies assessed, not required to comply | | |
 | BLD-01 | MUST | Scripted build | | |
