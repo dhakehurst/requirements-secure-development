@@ -247,6 +247,14 @@ apply as listed in the README.
 - **COD-10 (MUST) Bounded resource use.** Resource use triggered by input is bounded (size, depth,
   time, memory, number of items), so that a single input cannot exhaust the software. *Sources:*
   CWE-400, CWE-770; ASVS 5.0.
+- **COD-11 (MUST) Output encoded, data integrity checked.** Output is encoded for the context it is
+  used in (for example HTML, URLs, scripts, CSV or log files), so that data cannot change the
+  meaning of the output. Data that the software imports, receives or stores is checked for integrity
+  where a change would matter: imported files and messages against a checksum or signature where the
+  source provides one, and stored data against the rules of the design (for example required fields,
+  uniqueness and references between records), so that changed or damaged data is detected and not
+  used. *Sources:* ASVS 5.0 (Encoding and Sanitisation, Data Protection); CWE-79, CWE-345; ISO 27001
+  A.8.28.
 
 ### Dependencies and Supply Chain (DEP)
 
@@ -522,6 +530,7 @@ evidence column follows GOV-09: status, public links and target dates only.
 | COD-08 | MUST | Warnings as errors | | |
 | COD-09 | SHOULD | Memory-safe languages | | |
 | COD-10 | MUST | Bounded resource use | | |
+| COD-11 | MUST | Output encoded, data integrity checked | | |
 | DEP-01 | MUST | Trusted dependency sources | | |
 | DEP-02 | MUST | Pinned and verified dependencies | | |
 | DEP-03 | MUST | New dependencies approved | | |
