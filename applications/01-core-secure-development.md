@@ -42,9 +42,11 @@ apply as listed in the README.
   for the languages used, the handling of secrets and sensitive data, and the risks of working with
   code agents. Where the owner works alone, or no organisation provides training, recorded
   self-study meets this: a named course or guide, the date it was completed, and a refresh at least
-  every two years. A code agent is "trained" by being given these documents and the repository's own
-  security guidance (AGT-01). *Evidence:* training record kept by the organisation, or the owner's
-  own record. *Sources:* ISO 27001 A.6.3; SSDF PO.2.2; IEC 62443-4-1 SM.
+  every two years. For an application maintained by an organisation (README, section 6), everyone
+  named above refreshes the training at least once a year, whichever way it is given. A code agent
+  is "trained" by being given these documents and the repository's own security guidance (AGT-01).
+  *Evidence:* training record kept by the organisation, or the owner's own record. *Sources:* ISO
+  27001 A.6.3; SSDF PO.2.2; IEC 62443-4-1 SM.
 - **GOV-07 (MUST) Legal obligations recorded.** Legal and contract obligations that affect security
   are identified and recorded: for example data protection law, export control, customer security
   clauses, and product security law such as the EU Cyber Resilience Act where the software is placed
