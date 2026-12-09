@@ -30,8 +30,11 @@ requirements on testing and review are in the core document and are not repeated
   (compatibility, flexibility); ISO/IEC/IEEE 12207.
 - **QPL-04 (MUST) Test strategy.** A short test strategy says which test levels are used (unit,
   integration, system, acceptance), what each covers, which are automated, and what must pass before
-  a merge and before a release. *Evidence:* test strategy in the developer guide. *Sources:*
-  ISO/IEC/IEEE 29119-2, 29119-3; ISO/IEC/IEEE 12207 (verification, validation).
+  a merge and before a release. It sets the scope of testing in proportion to how important the
+  software is (DES-01) and to what a change can affect, so that a larger or riskier change gets more
+  tests. Tests are documented and can be repeated with the same result (QCR-04); for each release
+  the tests run and their results are recorded (TST-07). *Evidence:* test strategy in the developer
+  guide. *Sources:* ISO/IEC/IEEE 29119-2, 29119-3; ISO/IEC/IEEE 12207 (verification, validation).
 - **QPL-05 (SHOULD) Quality targets for code.** Targets are set for test coverage and for code
   measures (for example complexity, duplication, size of functions), and are checked automatically.
   *Sources:* ISO/IEC 5055; ISO/IEC 25023.
