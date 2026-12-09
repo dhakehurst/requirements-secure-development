@@ -435,6 +435,12 @@ apply as listed in the README.
   environment, before each release and after each change that affects security (CHG-02). Findings of
   high or critical severity block the release until they are fixed or have an exception (GOV-05).
   *Sources:* SSDF PW.8; ISO 27001 A.8.29; IEC 62443-4-1 SVV; ASVS 5.0.
+- **TST-11 (MUST) Security test results protected.** Results of security tests and the test data
+  behind them, which can show how the software is built or where it is weak (for example static and
+  dynamic scan reports and penetration test reports), are accessible only to the people and agent
+  sessions that need them, are not attached to public issues or build pages, and are kept as BLD-11
+  requires and deleted afterwards. In a public repository, open findings are kept in the private
+  record (GOV-09). *Sources:* ISO 27001 A.5.12, A.8.4, A.8.33.
 
 ### Change Management (CHG)
 
@@ -618,6 +624,7 @@ evidence column follows GOV-09: status, public links and target dates only.
 | TST-08 | MUST | Separate environments | | |
 | TST-09 | SHOULD | Coverage measured | | |
 | TST-10 | MUST | Dynamic scan of running web interfaces | | |
+| TST-11 | MUST | Security test results protected | | |
 | CHG-02 | MUST | Security changes marked and checked | | |
 | CHG-03 | MUST | Emergency changes reviewed afterwards | | |
 | CHG-04 | MUST | Operating rules followed for updates | | |
