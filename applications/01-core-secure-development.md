@@ -402,7 +402,11 @@ apply as listed in the README.
   fails at random is quarantined only as QCR-04 allows. *Sources:* ISO 27001 A.8.29; SSDF PW.8.
 - **TST-02 (MUST) Security requirements tested.** Each security requirement (DES-01) and each
   measure in the threat model (DES-02) that can be tested has a test, including negative tests (what
-  must be refused). *Sources:* ISO 27001 A.8.29; SSDF PW.8; ASVS 5.0; IEC 62443-4-1 SVV.
+  must be refused), and a security function that spans several modules is also tested where they are
+  put together (integration tests). The security-relevant configuration of the deployed software
+  (for example TLS settings, browser security headers, debug features turned off, and the hardening
+  of APP-10) is checked automatically in the test environment against the expected settings.
+  *Sources:* ISO 27001 A.8.29; SSDF PW.8; ASVS 5.0; IEC 62443-4-1 SVV.
 - **TST-03 (MUST) Static analysis.** Static analysis for security (SAST) runs on every change, with
   rules for the languages used. New findings of high severity block the merge until fixed or
   assessed. *Sources:* SSDF PW.7, PW.8; ISO 27001 A.8.28, A.8.29; IEC 62443-4-1 SVV.
