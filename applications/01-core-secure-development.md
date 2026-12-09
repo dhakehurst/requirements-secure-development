@@ -31,8 +31,10 @@ apply as listed in the README.
   27001 A.8.25, A.5.37.
 - **GOV-04 (MUST) Checklist reviewed yearly and before major releases.** The checklist is reviewed
   before each major release and, where support for the application is offered commercially, also at
-  least once a year. *Evidence:* date of last review in the checklist. *Sources:* ISO 27001 A.5.35,
-  A.5.36; SAMM Governance.
+  least once a year. Each review checks whether a newer version of these documents exists, and
+  whether new kinds of attack or weakness affect the software (for example a new edition of the
+  OWASP Top 10), and plans the changes that follow. *Evidence:* date of last review in the
+  checklist. *Sources:* ISO 27001 A.5.35, A.5.36; SAMM Governance.
 - **GOV-05 (MUST) Exceptions recorded.** Every MUST that is not met has a recorded exception: the
   requirement, the reason, the risk, any compensating measure, who accepted the risk, and an expiry
   or review date. *Evidence:* exceptions listed in the checklist. *Sources:* ISO 27001 clause 6.1.3;
