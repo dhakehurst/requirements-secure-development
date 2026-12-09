@@ -414,9 +414,10 @@ apply as listed in the README.
 - **TST-05 (SHOULD) Fuzz testing of parsers.** Code that parses untrusted or complex input (file
   formats, network protocols, languages) is fuzz tested. *Sources:* SSDF PW.8; OpenSSF Scorecard
   (Fuzzing); IEC 62443-4-1 SVV.
-- **TST-06 (MUST) No real sensitive test data.** Test data contains no real sensitive data. Where
-  real data is unavoidable, its use is approved by its owner, it is protected as in production, and
-  it is deleted after the test. *Sources:* ISO 27001 A.8.33.
+- **TST-06 (MUST) No real sensitive test data.** Test data contains no real sensitive data. Test
+  data is generated or made up wherever possible. Where real data is unavoidable, it is masked or
+  pseudonymised as far as the test allows, its use is approved by its owner, it is protected as in
+  production, and it is deleted after the test. *Sources:* ISO 27001 A.8.33.
 - **TST-07 (MUST) Release checks recorded.** Before a release, the release checks are run and
   recorded: all tests pass, no open findings of high or critical severity without an exception, the
   software has been tested for vulnerabilities (DEP-05, TST-03 and, for web interfaces, TST-10),
