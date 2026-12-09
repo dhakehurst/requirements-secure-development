@@ -340,8 +340,10 @@ apply as listed in the README.
   basis. The register is reviewed at least once a month where support is offered commercially
   (README, section 6), and otherwise before each release: changes and updates of components are
   entered, and the review checks that each component is still supported by its maker; a component
-  that is not is marked, and its replacement is planned. *Evidence:* the register, with the date of
-  its last review. *Sources:* ISO 27001 A.5.9, A.5.19, A.5.21; SSDF PW.4; OWASP SCVS.
+  that is not is marked, and its replacement is planned. Each change to the register is made in
+  version control with its reason (SRC-10), so that the state of the register at any point in time
+  can be shown. *Evidence:* the register, with the date of its last review. *Sources:* ISO 27001
+  A.5.9, A.5.19, A.5.21; SSDF PW.4; OWASP SCVS.
 
 ### Build and Release (BLD)
 
