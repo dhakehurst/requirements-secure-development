@@ -209,6 +209,14 @@ them states the reason in its merge request, and updates this section.
   it; publishing secrets are given only to the release job (BLD-04), which runs on the main branch
   after the person's approval, and every change on the in-work branch has been reviewed by a
   separate session.
+- **D18 Applications maintained by an organisation count as commercially supported.** An application
+  that an organisation develops or maintains, for its own use or for others, is treated like one
+  whose support is offered commercially: the calendar periods and time limits apply (applications
+  README, section 6). An organisation can plan and staff recurring work, so the reason for D4 and
+  D16, a time limit that a volunteer cannot promise, does not apply. Organisations commonly ask for
+  yearly training, monthly reviews of third-party components and fixed times for handling
+  vulnerabilities, and an application that follows the set has to be able to meet them. Requirements
+  that set a period only for such applications say so.
 
 ## 5. Editing Rules
 

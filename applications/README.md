@@ -149,6 +149,10 @@ risk.
 - **Secret**: a password, token, private key, API key or other credential.
 - **Sensitive data**: personal data, customer or partner data, export-controlled data, and any data
   classified above "public" by the organisation that owns it.
+- **Maintained by an organisation**: the application is developed or maintained by an organisation,
+  for its own use or for others, and not by volunteers. Where these documents say "where support is
+  offered commercially", this includes an application maintained by an organisation, and some
+  requirements set periods for it by name (MAINTAINING D18 gives the reason).
 
 ## 7. Principles
 
