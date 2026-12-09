@@ -417,7 +417,9 @@ apply as listed in the README.
 - **TST-06 (MUST) No real sensitive test data.** Test data contains no real sensitive data. Test
   data is generated or made up wherever possible. Where real data is unavoidable, it is masked or
   pseudonymised as far as the test allows, its use is approved by its owner, it is protected as in
-  production, and it is deleted after the test. *Sources:* ISO 27001 A.8.33.
+  production, and it is securely deleted after the test, with the deletion recorded. Real personal
+  data is used only with the approval of the organisation's data protection officer and its
+  information security officer, where it has them. *Sources:* ISO 27001 A.8.33.
 - **TST-07 (MUST) Release checks recorded.** Before a release, the release checks are run and
   recorded: all tests pass, no open findings of high or critical severity without an exception, the
   software has been tested for vulnerabilities (DEP-05, TST-03 and, for web interfaces, TST-10),
