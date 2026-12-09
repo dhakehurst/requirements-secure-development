@@ -1,6 +1,6 @@
 # 06 Software That Uses LLMs
 
-Part of the Secure Development Requirements for Applications, version 0.12 (draft), 2026-12-07. Read
+Part of the Secure Development Requirements for Applications, version 0.13 (draft), 2026-12-09. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 

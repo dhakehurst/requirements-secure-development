@@ -1,6 +1,6 @@
 # 01 Core Secure Development Requirements
 
-Part of the Secure Development Requirements for Applications, version 0.12 (draft), 2026-12-07. Read
+Part of the Secure Development Requirements for Applications, version 0.13 (draft), 2026-12-09. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -31,8 +31,10 @@ apply as listed in the README.
   27001 A.8.25, A.5.37.
 - **GOV-04 (MUST) Checklist reviewed yearly and before major releases.** The checklist is reviewed
   before each major release and, where support for the application is offered commercially, also at
-  least once a year. *Evidence:* date of last review in the checklist. *Sources:* ISO 27001 A.5.35,
-  A.5.36; SAMM Governance.
+  least once a year. Each review checks whether a newer version of these documents exists, and
+  whether new kinds of attack or weakness affect the software (for example a new edition of the
+  OWASP Top 10), and plans the changes that follow. *Evidence:* date of last review in the
+  checklist. *Sources:* ISO 27001 A.5.35, A.5.36; SAMM Governance.
 - **GOV-05 (MUST) Exceptions recorded.** Every MUST that is not met has a recorded exception: the
   requirement, the reason, the risk, any compensating measure, who accepted the risk, and an expiry
   or review date. *Evidence:* exceptions listed in the checklist. *Sources:* ISO 27001 clause 6.1.3;
@@ -42,9 +44,11 @@ apply as listed in the README.
   for the languages used, the handling of secrets and sensitive data, and the risks of working with
   code agents. Where the owner works alone, or no organisation provides training, recorded
   self-study meets this: a named course or guide, the date it was completed, and a refresh at least
-  every two years. A code agent is "trained" by being given these documents and the repository's own
-  security guidance (AGT-01). *Evidence:* training record kept by the organisation, or the owner's
-  own record. *Sources:* ISO 27001 A.6.3; SSDF PO.2.2; IEC 62443-4-1 SM.
+  every two years. For an application maintained by an organisation (README, section 6), everyone
+  named above refreshes the training at least once a year, whichever way it is given. A code agent
+  is "trained" by being given these documents and the repository's own security guidance (AGT-01).
+  *Evidence:* training record kept by the organisation, or the owner's own record. *Sources:* ISO
+  27001 A.6.3; SSDF PO.2.2; IEC 62443-4-1 SM.
 - **GOV-07 (MUST) Legal obligations recorded.** Legal and contract obligations that affect security
   are identified and recorded: for example data protection law, export control, customer security
   clauses, and product security law such as the EU Cyber Resilience Act where the software is placed
@@ -81,23 +85,35 @@ apply as listed in the README.
 ### Security Requirements and Design (DES)
 
 - **DES-01 (MUST) Security requirements written.** The security requirements of the software are
-  written down: what it protects (data and functions), against whom, and what it must not allow.
-  They are derived from the classification of the data the software handles and from GOV-07.
-  *Evidence:* security requirements document or section. *Sources:* ISO 27001 A.8.26; SSDF PO.1,
-  PW.1; ASVS 5.0 (as a source of requirements); IEC 62443-4-1 SR; ISO/IEC 27034.
+  written down: what it protects (data and functions), against whom, and what it must not allow, for
+  data while it is processed, while it is sent and while it is stored. They are derived from a
+  protection needs assessment, which rates how much confidentiality, integrity and availability the
+  data and functions need (for example normal, high or very high), from the classification of the
+  data the software handles, and from GOV-07, and they follow the current state of the art (for
+  example ASVS 5.0, APP-01). The owner approves them, and each later change to them. For new
+  software, the assessment is done and the requirements are approved before development starts.
+  *Evidence:* security requirements document or section with the protection needs assessment, with
+  the date of the owner's approval. *Sources:* ISO 27001 A.5.12, A.8.26; SSDF PO.1, PW.1; ASVS 5.0
+  (as a source of requirements); IEC 62443-4-1 SR; ISO/IEC 27034.
 - **DES-02 (MUST) Threat model.** A threat model exists for the software: its parts, the data flows
-  between them, the trust boundaries, the threats to each, and the measures against them. It MAY be
-  short (one page and one diagram) for small components. *Evidence:* threat model in the repository.
-  *Sources:* ISO 27001 A.8.27; SSDF PW.1.1; SAMM Design; IEC 62443-4-1 SR, SD.
+  between them, the trust boundaries, the threats to each, and the measures against them. The
+  threats include the recognised risks that apply to the kind of software (for example the OWASP Top
+  10 for web applications, and the CWE Top 25). It MAY be short (one page and one diagram) for small
+  components. *Evidence:* threat model in the repository. *Sources:* ISO 27001 A.8.27; SSDF PW.1.1;
+  SAMM Design; OWASP Top 10; CWE Top 25; IEC 62443-4-1 SR, SD.
 - **DES-03 (MUST) Threat model reviewed on change.** The threat model and the security requirements
   are reviewed when the architecture changes, when a new external interface, data type or dependency
-  of significance is added, and at least before each major release. *Evidence:* review dates.
-  *Sources:* SSDF PW.2; ISO 27001 A.8.27.
+  of significance is added, at least before each major release and, for an application maintained by
+  an organisation (README, section 6), at least once a year. *Evidence:* review dates. *Sources:*
+  SSDF PW.2; ISO 27001 A.8.27.
 - **DES-04 (MUST) Secure design principles.** The design follows secure design principles: least
   privilege, defence in depth, secure defaults, fail safe (an error denies rather than allows),
-  minimal attack surface, separation of duties, and no security through obscurity. *Evidence:*
-  design documentation refers to them; review records. *Sources:* ISO 27001 A.8.27; EU CRA Annex I
-  Part I; ASVS 5.0 (Secure Coding and Architecture); IEC 62443-4-1 SD.
+  minimal attack surface, separation of duties, no security through obscurity, and no trust based on
+  network location: every request is authenticated and authorised, also when it comes from inside
+  the organisation's own network, and connections inside that network are encrypted as well (zero
+  trust). *Evidence:* design documentation refers to them; review records. *Sources:* ISO 27001
+  A.8.27; EU CRA Annex I Part I; ASVS 5.0 (Secure Coding and Architecture); IEC 62443-4-1 SD; NIST
+  SP 800-207.
 - **DES-05 (MUST) Data minimisation, data flows recorded.** The software collects, stores and sends
   only the data it needs for its purpose (data minimisation), and the design records where sensitive
   data is stored and where it is sent. *Evidence:* data flow in the threat model. *Sources:* ISO
@@ -241,6 +257,14 @@ apply as listed in the README.
 - **COD-10 (MUST) Bounded resource use.** Resource use triggered by input is bounded (size, depth,
   time, memory, number of items), so that a single input cannot exhaust the software. *Sources:*
   CWE-400, CWE-770; ASVS 5.0.
+- **COD-11 (MUST) Output encoded, data integrity checked.** Output is encoded for the context it is
+  used in (for example HTML, URLs, scripts, CSV or log files), so that data cannot change the
+  meaning of the output. Data that the software imports, receives or stores is checked for integrity
+  where a change would matter: imported files and messages against a checksum or signature where the
+  source provides one, and stored data against the rules of the design (for example required fields,
+  uniqueness and references between records), so that changed or damaged data is detected and not
+  used. *Sources:* ASVS 5.0 (Encoding and Sanitisation, Data Protection); CWE-79, CWE-345; ISO 27001
+  A.8.28.
 
 ### Dependencies and Supply Chain (DEP)
 
@@ -289,9 +313,13 @@ apply as listed in the README.
   (CycloneDX or SPDX) is produced by the build for every release and kept with it. It lists all
   components with name, version, supplier, licence and a unique identifier (for example a package
   URL) and a hash. *Sources:* SSDF PS.3.2; EU CRA Annex I Part II (1); BSI TR-03183-2; OWASP SCVS.
-- **DEP-10 (SHOULD) Automated dependency updates.** Dependency updates are automated (for example a
-  bot that proposes update merge requests), and dependencies are kept within supported versions.
-  *Sources:* SSDF RV.1; OSPS Baseline (Vulnerability Management).
+- **DEP-10 (MUST) Dependencies kept up to date, updates assessed.** Dependencies are checked for new
+  versions at least weekly (for an application maintained voluntarily without an automated check:
+  before each release), and are kept within versions that receive security fixes. Updates SHOULD be
+  automated (for example a bot that proposes update merge requests). Each update is assessed again
+  before it is merged: what changed, new or removed transitive dependencies, a changed licence or
+  maintainer, and known vulnerabilities (DEP-05). *Evidence:* the assessment in the merge request of
+  the update. *Sources:* SSDF RV.1; OSPS Baseline (Vulnerability Management).
 - **DEP-11 (MUST) Copied code recorded.** Code copied from elsewhere (snippets, vendored files) is
   recorded with its source, version and licence, and is treated as a dependency. Agent-written code
   that reproduces a recognisable piece of existing code is treated as copied code. *Sources:* ISO
@@ -300,9 +328,22 @@ apply as listed in the README.
   dependencies, including the language runtime and its standard library, are not required to meet
   these requirements: each is assessed when added (DEP-03), monitored (DEP-05) and kept up to date
   (DEP-06). The assessment is recorded, for example in the merge request that adds the dependency or
-  in a dependency register. Libraries maintained by the same owner or organisation are not
-  third-party: they apply the separate requirements set for libraries. *Sources:* ISO 27001 A.5.19,
-  A.5.21; SSDF PW.4; EU CRA Article 13.
+  in the component register (DEP-13). A component or service that is bought (for example a
+  commercial database, or a hosting or cloud service that runs the software) is evaluated against
+  the security requirements (DES-01) before it is bought, and the evaluation is recorded. Libraries
+  maintained by the same owner or organisation are not third-party: they apply the separate
+  requirements set for libraries. *Sources:* ISO 27001 A.5.19, A.5.21; SSDF PW.4; EU CRA Article 13.
+- **DEP-13 (MUST) Component register.** A register of all third-party components is kept in the
+  repository: those in use and those planned, each with its version, its purpose, its supplier, and
+  the information security risks it brings (for example known vulnerabilities, how much of the
+  software and its data it can reach, and how well it is maintained). The SBOM (DEP-09) MAY be its
+  basis. The register is reviewed at least once a month where support is offered commercially
+  (README, section 6), and otherwise before each release: changes and updates of components are
+  entered, and the review checks that each component is still supported by its maker; a component
+  that is not is marked, and its replacement is planned. Each change to the register is made in
+  version control with its reason (SRC-10), so that the state of the register at any point in time
+  can be shown. *Evidence:* the register, with the date of its last review. *Sources:* ISO 27001
+  A.5.9, A.5.19, A.5.21; SSDF PW.4; OWASP SCVS.
 
 ### Build and Release (BLD)
 
@@ -361,7 +402,11 @@ apply as listed in the README.
   fails at random is quarantined only as QCR-04 allows. *Sources:* ISO 27001 A.8.29; SSDF PW.8.
 - **TST-02 (MUST) Security requirements tested.** Each security requirement (DES-01) and each
   measure in the threat model (DES-02) that can be tested has a test, including negative tests (what
-  must be refused). *Sources:* ISO 27001 A.8.29; SSDF PW.8; ASVS 5.0; IEC 62443-4-1 SVV.
+  must be refused), and a security function that spans several modules is also tested where they are
+  put together (integration tests). The security-relevant configuration of the deployed software
+  (for example TLS settings, browser security headers, debug features turned off, and the hardening
+  of APP-10) is checked automatically in the test environment against the expected settings.
+  *Sources:* ISO 27001 A.8.29; SSDF PW.8; ASVS 5.0; IEC 62443-4-1 SVV.
 - **TST-03 (MUST) Static analysis.** Static analysis for security (SAST) runs on every change, with
   rules for the languages used. New findings of high severity block the merge until fixed or
   assessed. *Sources:* SSDF PW.7, PW.8; ISO 27001 A.8.28, A.8.29; IEC 62443-4-1 SVV.
@@ -369,17 +414,36 @@ apply as listed in the README.
 - **TST-05 (SHOULD) Fuzz testing of parsers.** Code that parses untrusted or complex input (file
   formats, network protocols, languages) is fuzz tested. *Sources:* SSDF PW.8; OpenSSF Scorecard
   (Fuzzing); IEC 62443-4-1 SVV.
-- **TST-06 (MUST) No real sensitive test data.** Test data contains no real sensitive data. Where
-  real data is unavoidable, its use is approved by its owner, it is protected as in production, and
-  it is deleted after the test. *Sources:* ISO 27001 A.8.33.
+- **TST-06 (MUST) No real sensitive test data.** Test data contains no real sensitive data. Test
+  data is generated or made up wherever possible. Where real data is unavoidable, it is masked or
+  pseudonymised as far as the test allows, its use is approved by its owner, it is protected as in
+  production, and it is securely deleted after the test, with the deletion recorded. Real personal
+  data is used only with the approval of the organisation's data protection officer and its
+  information security officer, where it has them. *Sources:* ISO 27001 A.8.33.
 - **TST-07 (MUST) Release checks recorded.** Before a release, the release checks are run and
   recorded: all tests pass, no open findings of high or critical severity without an exception, the
-  SBOM is produced, and the checklists are up to date. *Sources:* ISO 27001 A.8.29; SSDF PO.4.
+  software has been tested for vulnerabilities (DEP-05, TST-03 and, for web interfaces, TST-10),
+  every security requirement (DES-01) is implemented and tested (TST-02), the SBOM is produced, and
+  the checklists are up to date. A release with a security requirement that is not fully implemented
+  needs an exception (GOV-05); for an application maintained by an organisation (README, section 6),
+  the exception is also approved by the organisation's information security officer where it has
+  one. *Sources:* ISO 27001 A.8.29; SSDF PO.4.
 - **TST-08 (MUST) Separate environments.** Development, test and production environments are
   separate. Development and test do not use production secrets or production data, and production is
   not changed from a developer's computer. *Sources:* ISO 27001 A.8.31.
 - **TST-09 (SHOULD) Coverage measured.** Test coverage is measured, and security-relevant code
   (DES-06) has high coverage. *Sources:* SSDF PW.8.
+- **TST-10 (MUST) Dynamic scan of running web interfaces.** Web interfaces and network APIs are
+  scanned for vulnerabilities while they run (dynamic application security testing), in a test
+  environment, before each release and after each change that affects security (CHG-02). Findings of
+  high or critical severity block the release until they are fixed or have an exception (GOV-05).
+  *Sources:* SSDF PW.8; ISO 27001 A.8.29; IEC 62443-4-1 SVV; ASVS 5.0.
+- **TST-11 (MUST) Security test results protected.** Results of security tests and the test data
+  behind them, which can show how the software is built or where it is weak (for example static and
+  dynamic scan reports and penetration test reports), are accessible only to the people and agent
+  sessions that need them, are not attached to public issues or build pages, and are kept as BLD-11
+  requires and deleted afterwards. In a public repository, open findings are kept in the private
+  record (GOV-09). *Sources:* ISO 27001 A.5.12, A.8.4, A.8.33.
 
 ### Change Management (CHG)
 
@@ -394,6 +458,14 @@ apply as listed in the README.
   before the person review that CHG-02 asks for. The person review follows before the next release,
   or within five working days where support for the application is offered commercially, and the
   reason is recorded. *Sources:* ISO 27001 A.8.32.
+- **CHG-04 (MUST) Operating rules followed for updates.** Where the software runs in an
+  organisation's production environment, an update of it follows that organisation's rules for
+  changing systems in operation (for example announcement, maintenance window, approval and a way
+  back to the previous version), in addition to these documents. A vulnerability of medium or higher
+  severity in a version that runs there is handled as a change under the organisation's change
+  management, so that its fix or mitigation is planned, approved and recorded there (VUL-03,
+  VUL-04). *Evidence:* the rules referenced in GOV-02; the record of each update. *Sources:* ISO
+  27001 A.8.32, A.5.37.
 
 ### Vulnerability Management and Incidents (VUL)
 
@@ -410,7 +482,10 @@ apply as listed in the README.
   IEC 62443-4-1 DM.
 - **VUL-03 (MUST) Vulnerabilities tracked.** Vulnerabilities, found in the code or in dependencies,
   are tracked in one place until closed, with their severity, status and the release that fixes
-  them. *Sources:* ISO 27001 A.8.8; SSDF RV.2; IEC 62443-4-1 DM.
+  them. A vulnerability is closed only when its fix has been verified: a regression test that failed
+  before the fix (QCR-03), or a new run of the tool that found it (for example static analysis, a
+  dependency scan or a dynamic scan) that no longer reports it. *Sources:* ISO 27001 A.8.8; SSDF
+  RV.2; IEC 62443-4-1 DM.
 - **VUL-04 (SHOULD) Fix time limits.** This is a MUST where support for the application is offered
   commercially; an application maintained voluntarily states instead that it has no guaranteed times
   (VUL-10). Vulnerabilities are dealt with within these limits from the time they are known, unless
@@ -516,6 +591,7 @@ evidence column follows GOV-09: status, public links and target dates only.
 | COD-08 | MUST | Warnings as errors | | |
 | COD-09 | SHOULD | Memory-safe languages | | |
 | COD-10 | MUST | Bounded resource use | | |
+| COD-11 | MUST | Output encoded, data integrity checked | | |
 | DEP-01 | MUST | Trusted dependency sources | | |
 | DEP-02 | MUST | Pinned and verified dependencies | | |
 | DEP-03 | MUST | New dependencies approved | | |
@@ -525,9 +601,10 @@ evidence column follows GOV-09: status, public links and target dates only.
 | DEP-07 | MUST | No snapshot dependencies in releases | | |
 | DEP-08 | MUST | Licences known and notices delivered | | |
 | DEP-09 | MUST | SBOM per release | | |
-| DEP-10 | SHOULD | Automated dependency updates | | |
+| DEP-10 | MUST | Dependencies kept up to date, updates assessed | | |
 | DEP-11 | MUST | Copied code recorded | | |
 | DEP-12 | MUST | Upstream dependencies assessed, not required to comply | | |
+| DEP-13 | MUST | Component register | | |
 | BLD-01 | MUST | Scripted build | | |
 | BLD-02 | MUST | Releases built in CI | | |
 | BLD-03 | MUST | Build environment defined | | |
@@ -549,8 +626,11 @@ evidence column follows GOV-09: status, public links and target dates only.
 | TST-07 | MUST | Release checks recorded | | |
 | TST-08 | MUST | Separate environments | | |
 | TST-09 | SHOULD | Coverage measured | | |
+| TST-10 | MUST | Dynamic scan of running web interfaces | | |
+| TST-11 | MUST | Security test results protected | | |
 | CHG-02 | MUST | Security changes marked and checked | | |
 | CHG-03 | MUST | Emergency changes reviewed afterwards | | |
+| CHG-04 | MUST | Operating rules followed for updates | | |
 | VUL-01 | MUST | Security policy | | |
 | VUL-02 | MUST | Reports acknowledged and assessed | | |
 | VUL-03 | MUST | Vulnerabilities tracked | | |

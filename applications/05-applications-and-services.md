@@ -1,6 +1,6 @@
 # 05 Applications and Services
 
-Part of the Secure Development Requirements for Applications, version 0.12 (draft), 2026-12-07. Read
+Part of the Secure Development Requirements for Applications, version 0.13 (draft), 2026-12-09. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -117,8 +117,10 @@ A SHOULD that is not met needs a short recorded reason (README, section 3).
 - **APP-04 (MUST) TLS and listening interfaces.** Network connections use TLS 1.2 or later with
   certificate validation; certificate validation is never turned off, including in tests against
   production-like systems. Services listen only on the interfaces they need (local services only on
-  the loopback interface). *Sources:* ASVS 5.0 (Secure Communication); ISO 27001 A.8.20, A.8.21,
-  A.8.24.
+  the loopback interface). Server certificates are issued by a certificate authority that the
+  clients trust (an organisation's own certificate authority is enough); self-signed certificates
+  are used only in development and test. *Sources:* ASVS 5.0 (Secure Communication); ISO 27001
+  A.8.20, A.8.21, A.8.24.
 - **APP-05 (MUST) Secrets at run time only.** The application obtains secrets at run time from a
   secret manager or an operating-system key store, keeps them in memory no longer than needed, and
   never writes them into its configuration, project files, exports or logs. *Sources:* SRC-07; ASVS
@@ -146,9 +148,18 @@ A SHOULD that is not met needs a short recorded reason (README, section 3).
 - **APP-11 (SHOULD) Penetration test.** A penetration test or an independent security review is done
   before the first release to a wider group of users and after major changes to the architecture.
   *Sources:* ISO 27001 A.8.29; SAMM Verification.
-- **APP-12 (SHOULD) Web security headers.** Web interfaces use the browser security headers that
-  apply (content security policy, frame protection, strict transport security) and protect against
-  cross-site request forgery. *Sources:* ASVS 5.0 (Web Frontend Security); OWASP Top 10.
+- **APP-12 (MUST) Web security headers.** Web interfaces use the browser security headers that apply
+  (content security policy, frame protection, strict transport security), protect against cross-site
+  request forgery, and allow cross-origin requests (CORS) only from a fixed list of trusted origins,
+  never from any origin. *Sources:* ASVS 5.0 (Web Frontend Security); OWASP Top 10.
+- **APP-13 (MUST) Users told their rights and obligations.** Where users sign in, the application
+  tells them, at their first sign-in and whenever the terms change, what they are allowed to do and
+  what is expected of them (for example terms of use, and how to handle the data they can see).
+  *Evidence:* the text and when it is shown. *Sources:* ISO 27001 A.5.10, A.8.26.
+- **APP-14 (MUST) Autocomplete off for sensitive fields.** Input fields that take sensitive data
+  other than credentials turn off the browser's autocomplete. Password fields keep pasting, browser
+  password helpers and password managers allowed, because blocking them leads to weaker passwords.
+  *Sources:* ISO 27001 A.8.26; ASVS 5.0 (Authentication, 6.2.7).
 
 ## Checklist
 
@@ -169,4 +180,6 @@ evidence column follows GOV-09: status, public links and target dates only.
 | APP-09 | MUST | External programs, connections and writes stated | | |
 | APP-10 | MUST | Hardened containers and deployments | | |
 | APP-11 | SHOULD | Penetration test | | |
-| APP-12 | SHOULD | Web security headers | | |
+| APP-12 | MUST | Web security headers | | |
+| APP-13 | MUST | Users told their rights and obligations | | |
+| APP-14 | MUST | Autocomplete off for sensitive fields | | |

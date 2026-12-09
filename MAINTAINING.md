@@ -61,6 +61,7 @@ texts are sold by ISO and national bodies.
 | ISO/IEC 5230 | no edition | 2020 | 2026-11-25 | L, A | https://www.iso.org/standard/81039.html |
 | ISO/IEC 18974 | no edition | 2023 | 2026-11-25 | L, A | https://www.iso.org/standard/86450.html |
 | IEC 62443-4-1 | no edition | 2018 | 2026-11-25 | L, A | https://webstore.iec.ch/en/publication/33615 |
+| NIST SP 800-207 | no edition | final (August 2020) | 2026-12-09 | A | https://csrc.nist.gov/pubs/sp/800/207/final |
 | SSDF | 1.1 (SP 800-218) | 1.1; 1.2 is a draft (SP 800-218 Rev. 1, December 2025) | 2026-11-25 | L, A | https://csrc.nist.gov/pubs/sp/800/218/r1/ipd |
 | BSI TR-03185 | no version | part 1 (2024) | 2026-11-25 | A | https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr03185/TR-03185_node.html |
 | BSI TR-03183-2 | 2.1.0 | 2.1.0 (3 September 2025) | 2026-11-25 | L, A | https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr03183/TR-03183_node.html |
@@ -209,6 +210,14 @@ them states the reason in its merge request, and updates this section.
   it; publishing secrets are given only to the release job (BLD-04), which runs on the main branch
   after the person's approval, and every change on the in-work branch has been reviewed by a
   separate session.
+- **D18 Applications maintained by an organisation count as commercially supported.** An application
+  that an organisation develops or maintains, for its own use or for others, is treated like one
+  whose support is offered commercially: the calendar periods and time limits apply (applications
+  README, section 6). An organisation can plan and staff recurring work, so the reason for D4 and
+  D16, a time limit that a volunteer cannot promise, does not apply. Organisations commonly ask for
+  yearly training, monthly reviews of third-party components and fixed times for handling
+  vulnerabilities, and an application that follows the set has to be able to meet them. Requirements
+  that set a period only for such applications say so.
 
 ## 5. Editing Rules
 
