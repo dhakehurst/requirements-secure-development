@@ -96,8 +96,9 @@ apply as listed in the README.
   *Sources:* ISO 27001 A.8.27; SSDF PW.1.1; SAMM Design; IEC 62443-4-1 SR, SD.
 - **DES-03 (MUST) Threat model reviewed on change.** The threat model and the security requirements
   are reviewed when the architecture changes, when a new external interface, data type or dependency
-  of significance is added, and at least before each major release. *Evidence:* review dates.
-  *Sources:* SSDF PW.2; ISO 27001 A.8.27.
+  of significance is added, at least before each major release and, for an application maintained by
+  an organisation (README, section 6), at least once a year. *Evidence:* review dates. *Sources:*
+  SSDF PW.2; ISO 27001 A.8.27.
 - **DES-04 (MUST) Secure design principles.** The design follows secure design principles: least
   privilege, defence in depth, secure defaults, fail safe (an error denies rather than allows),
   minimal attack surface, separation of duties, and no security through obscurity. *Evidence:*
