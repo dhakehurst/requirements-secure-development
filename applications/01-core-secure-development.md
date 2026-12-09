@@ -443,8 +443,11 @@ apply as listed in the README.
 - **CHG-04 (MUST) Operating rules followed for updates.** Where the software runs in an
   organisation's production environment, an update of it follows that organisation's rules for
   changing systems in operation (for example announcement, maintenance window, approval and a way
-  back to the previous version), in addition to these documents. *Evidence:* the rules referenced in
-  GOV-02; the record of each update. *Sources:* ISO 27001 A.8.32, A.5.37.
+  back to the previous version), in addition to these documents. A vulnerability of medium or higher
+  severity in a version that runs there is handled as a change under the organisation's change
+  management, so that its fix or mitigation is planned, approved and recorded there (VUL-03,
+  VUL-04). *Evidence:* the rules referenced in GOV-02; the record of each update. *Sources:* ISO
+  27001 A.8.32, A.5.37.
 
 ### Vulnerability Management and Incidents (VUL)
 
