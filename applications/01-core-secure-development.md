@@ -419,7 +419,12 @@ apply as listed in the README.
   it is deleted after the test. *Sources:* ISO 27001 A.8.33.
 - **TST-07 (MUST) Release checks recorded.** Before a release, the release checks are run and
   recorded: all tests pass, no open findings of high or critical severity without an exception, the
-  SBOM is produced, and the checklists are up to date. *Sources:* ISO 27001 A.8.29; SSDF PO.4.
+  software has been tested for vulnerabilities (DEP-05, TST-03 and, for web interfaces, TST-10),
+  every security requirement (DES-01) is implemented and tested (TST-02), the SBOM is produced, and
+  the checklists are up to date. A release with a security requirement that is not fully implemented
+  needs an exception (GOV-05); for an application maintained by an organisation (README, section 6),
+  the exception is also approved by the organisation's information security officer where it has
+  one. *Sources:* ISO 27001 A.8.29; SSDF PO.4.
 - **TST-08 (MUST) Separate environments.** Development, test and production environments are
   separate. Development and test do not use production secrets or production data, and production is
   not changed from a developer's computer. *Sources:* ISO 27001 A.8.31.
