@@ -324,9 +324,11 @@ apply as listed in the README.
   dependencies, including the language runtime and its standard library, are not required to meet
   these requirements: each is assessed when added (DEP-03), monitored (DEP-05) and kept up to date
   (DEP-06). The assessment is recorded, for example in the merge request that adds the dependency or
-  in a dependency register. Libraries maintained by the same owner or organisation are not
-  third-party: they apply the separate requirements set for libraries. *Sources:* ISO 27001 A.5.19,
-  A.5.21; SSDF PW.4; EU CRA Article 13.
+  in a dependency register. A component or service that is bought (for example a commercial
+  database, or a hosting or cloud service that runs the software) is evaluated against the security
+  requirements (DES-01) before it is bought, and the evaluation is recorded. Libraries maintained by
+  the same owner or organisation are not third-party: they apply the separate requirements set for
+  libraries. *Sources:* ISO 27001 A.5.19, A.5.21; SSDF PW.4; EU CRA Article 13.
 
 ### Build and Release (BLD)
 
