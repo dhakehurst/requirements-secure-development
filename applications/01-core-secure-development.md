@@ -93,9 +93,11 @@ apply as listed in the README.
   the owner's approval. *Sources:* ISO 27001 A.5.12, A.8.26; SSDF PO.1, PW.1; ASVS 5.0 (as a source
   of requirements); IEC 62443-4-1 SR; ISO/IEC 27034.
 - **DES-02 (MUST) Threat model.** A threat model exists for the software: its parts, the data flows
-  between them, the trust boundaries, the threats to each, and the measures against them. It MAY be
-  short (one page and one diagram) for small components. *Evidence:* threat model in the repository.
-  *Sources:* ISO 27001 A.8.27; SSDF PW.1.1; SAMM Design; IEC 62443-4-1 SR, SD.
+  between them, the trust boundaries, the threats to each, and the measures against them. The
+  threats include the recognised risks that apply to the kind of software (for example the OWASP Top
+  10 for web applications, and the CWE Top 25). It MAY be short (one page and one diagram) for small
+  components. *Evidence:* threat model in the repository. *Sources:* ISO 27001 A.8.27; SSDF PW.1.1;
+  SAMM Design; OWASP Top 10; CWE Top 25; IEC 62443-4-1 SR, SD.
 - **DES-03 (MUST) Threat model reviewed on change.** The threat model and the security requirements
   are reviewed when the architecture changes, when a new external interface, data type or dependency
   of significance is added, at least before each major release and, for an application maintained by
