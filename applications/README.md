@@ -188,6 +188,7 @@ software development; they do not replace the organisation's own policies.
 | ISO/IEC 29147, 30111 | Vulnerability disclosure; vulnerability handling processes |
 | ISO/IEC 5230, 18974 | OpenChain licence compliance; OpenChain security assurance |
 | IEC 62443-4-1 | Secure product development life cycle requirements (practices SM security management, SR security requirements, SD secure by design, SI secure implementation, SVV security verification and validation testing, DM defect management, SUM security update management, SG security guidelines) |
+| NIST SP 800-207 | NIST SP 800-207, Zero Trust Architecture |
 | SSDF | NIST SP 800-218, Secure Software Development Framework 1.1 (practices PO, PS, PW, RV). Version 1.2 (SP 800-218 Rev. 1) was still a draft when this version was written; its practice ids may differ |
 | BSI TR-03185 | German Federal Office for Information Security, Technical Guideline Secure Software Lifecycle |
 | BSI TR-03183-2 | German Federal Office for Information Security, Technical Guideline on SBOMs, version 2.1.0 |

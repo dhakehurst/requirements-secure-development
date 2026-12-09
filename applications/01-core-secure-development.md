@@ -107,9 +107,12 @@ apply as listed in the README.
   SSDF PW.2; ISO 27001 A.8.27.
 - **DES-04 (MUST) Secure design principles.** The design follows secure design principles: least
   privilege, defence in depth, secure defaults, fail safe (an error denies rather than allows),
-  minimal attack surface, separation of duties, and no security through obscurity. *Evidence:*
-  design documentation refers to them; review records. *Sources:* ISO 27001 A.8.27; EU CRA Annex I
-  Part I; ASVS 5.0 (Secure Coding and Architecture); IEC 62443-4-1 SD.
+  minimal attack surface, separation of duties, no security through obscurity, and no trust based on
+  network location: every request is authenticated and authorised, also when it comes from inside
+  the organisation's own network, and connections inside that network are encrypted as well (zero
+  trust). *Evidence:* design documentation refers to them; review records. *Sources:* ISO 27001
+  A.8.27; EU CRA Annex I Part I; ASVS 5.0 (Secure Coding and Architecture); IEC 62443-4-1 SD; NIST
+  SP 800-207.
 - **DES-05 (MUST) Data minimisation, data flows recorded.** The software collects, stores and sends
   only the data it needs for its purpose (data minimisation), and the design records where sensitive
   data is stored and where it is sent. *Evidence:* data flow in the threat model. *Sources:* ISO
