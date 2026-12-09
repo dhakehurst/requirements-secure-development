@@ -90,10 +90,11 @@ apply as listed in the README.
   protection needs assessment, which rates how much confidentiality, integrity and availability the
   data and functions need (for example normal, high or very high), from the classification of the
   data the software handles, and from GOV-07, and they follow the current state of the art (for
-  example ASVS 5.0, APP-01). The owner approves them, and each later change to them. *Evidence:*
-  security requirements document or section with the protection needs assessment, with the date of
-  the owner's approval. *Sources:* ISO 27001 A.5.12, A.8.26; SSDF PO.1, PW.1; ASVS 5.0 (as a source
-  of requirements); IEC 62443-4-1 SR; ISO/IEC 27034.
+  example ASVS 5.0, APP-01). The owner approves them, and each later change to them. For new
+  software, the assessment is done and the requirements are approved before development starts.
+  *Evidence:* security requirements document or section with the protection needs assessment, with
+  the date of the owner's approval. *Sources:* ISO 27001 A.5.12, A.8.26; SSDF PO.1, PW.1; ASVS 5.0
+  (as a source of requirements); IEC 62443-4-1 SR; ISO/IEC 27034.
 - **DES-02 (MUST) Threat model.** A threat model exists for the software: its parts, the data flows
   between them, the trust boundaries, the threats to each, and the measures against them. The
   threats include the recognised risks that apply to the kind of software (for example the OWASP Top
@@ -403,6 +404,11 @@ apply as listed in the README.
   not changed from a developer's computer. *Sources:* ISO 27001 A.8.31.
 - **TST-09 (SHOULD) Coverage measured.** Test coverage is measured, and security-relevant code
   (DES-06) has high coverage. *Sources:* SSDF PW.8.
+- **TST-10 (MUST) Dynamic scan of running web interfaces.** Web interfaces and network APIs are
+  scanned for vulnerabilities while they run (dynamic application security testing), in a test
+  environment, before each release and after each change that affects security (CHG-02). Findings of
+  high or critical severity block the release until they are fixed or have an exception (GOV-05).
+  *Sources:* SSDF PW.8; ISO 27001 A.8.29; IEC 62443-4-1 SVV; ASVS 5.0.
 
 ### Change Management (CHG)
 
@@ -573,6 +579,7 @@ evidence column follows GOV-09: status, public links and target dates only.
 | TST-07 | MUST | Release checks recorded | | |
 | TST-08 | MUST | Separate environments | | |
 | TST-09 | SHOULD | Coverage measured | | |
+| TST-10 | MUST | Dynamic scan of running web interfaces | | |
 | CHG-02 | MUST | Security changes marked and checked | | |
 | CHG-03 | MUST | Emergency changes reviewed afterwards | | |
 | VUL-01 | MUST | Security policy | | |
