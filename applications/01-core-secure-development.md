@@ -473,7 +473,10 @@ apply as listed in the README.
   IEC 62443-4-1 DM.
 - **VUL-03 (MUST) Vulnerabilities tracked.** Vulnerabilities, found in the code or in dependencies,
   are tracked in one place until closed, with their severity, status and the release that fixes
-  them. *Sources:* ISO 27001 A.8.8; SSDF RV.2; IEC 62443-4-1 DM.
+  them. A vulnerability is closed only when its fix has been verified: a regression test that failed
+  before the fix (QCR-03), or a new run of the tool that found it (for example static analysis, a
+  dependency scan or a dynamic scan) that no longer reports it. *Sources:* ISO 27001 A.8.8; SSDF
+  RV.2; IEC 62443-4-1 DM.
 - **VUL-04 (SHOULD) Fix time limits.** This is a MUST where support for the application is offered
   commercially; an application maintained voluntarily states instead that it has no guaranteed times
   (VUL-10). Vulnerabilities are dealt with within these limits from the time they are known, unless
