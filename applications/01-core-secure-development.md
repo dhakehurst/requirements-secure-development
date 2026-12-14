@@ -371,8 +371,11 @@ apply as listed in the README.
 - **BLD-06 (MUST) Signed artefacts with checksums.** Release artefacts are signed, and published
   with checksums, so that users can check that what they received is what was built. Signing keys
   are kept in a key store or the CI system's protected secrets, never in the repository, and their
-  use is logged. *Sources:* SSDF PS.2; ISO 27001 A.8.24; EU CRA Annex I Part I; SLSA; IEC 62443-4-1
-  SUM.
+  use is logged. For an application maintained by an organisation (README, section 6), signing keys,
+  including those for code signing (APP-08), are kept in a hardware security module (HSM) or a key
+  management service (KMS) and cannot be exported from it; the release job asks it to sign, and no
+  signing key is kept in the CI system's secrets. *Sources:* SSDF PS.2; ISO 27001 A.8.24; EU CRA
+  Annex I Part I; SLSA; IEC 62443-4-1 SUM.
 - **BLD-07 (SHOULD) Build provenance.** The build produces provenance (a signed record of what was
   built, from which source, by which build) in the SLSA format. *Sources:* SLSA Build L2/L3; SSDF
   PS.3.2.

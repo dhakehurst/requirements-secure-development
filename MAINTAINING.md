@@ -225,6 +225,11 @@ them states the reason in its merge request, and updates this section.
   and D7 stay as they are for voluntary work. Because the hosting platform does not let an account
   approve its own merge request, changes are then pushed from an account other than the approver's,
   for example an agent's own account.
+- **D20 Signing keys of an organisation's application stay in an HSM or KMS.** For an application
+  maintained by an organisation (D18), signing keys are kept in a hardware security module or a key
+  management service, not in the CI system's secrets (BLD-06), because a key that cannot be exported
+  cannot be copied by a compromised CI job. Releases are still signed and published from CI only.
+  D14 stays as it is for voluntary work, where such a service may cost money.
 
 ## 5. Editing Rules
 
