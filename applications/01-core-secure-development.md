@@ -376,7 +376,7 @@ apply as listed in the README.
   management service (KMS) and cannot be exported from it; the release job asks it to sign, and no
   signing key is kept in the CI system's secrets. *Sources:* SSDF PS.2; ISO 27001 A.8.24; EU CRA
   Annex I Part I; SLSA; IEC 62443-4-1 SUM.
-- **BLD-07 (SHOULD) Build provenance.** The build produces provenance (a signed record of what was
+- **BLD-07 (MUST) Build provenance.** The build produces provenance (a signed record of what was
   built, from which source, by which build) in the SLSA format. *Sources:* SLSA Build L2/L3; SSDF
   PS.3.2.
 - **BLD-08 (SHOULD) Reproducible builds.** Builds are reproducible: building the same commit twice
@@ -620,7 +620,7 @@ evidence column follows GOV-09: status, public links and target dates only.
 | BLD-04 | MUST | Least-privilege CI | | |
 | BLD-05 | MUST | Versioned, traceable releases | | |
 | BLD-06 | MUST | Signed artefacts with checksums | | |
-| BLD-07 | SHOULD | Build provenance | | |
+| BLD-07 | MUST | Build provenance | | |
 | BLD-08 | SHOULD | Reproducible builds | | |
 | BLD-09 | MUST | Person approves releases | | |
 | BLD-10 | MUST | Release notes and change log | | |
