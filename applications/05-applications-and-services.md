@@ -159,7 +159,12 @@ A SHOULD that is not met needs a short recorded reason (README, section 3).
 - **APP-14 (MUST) Autocomplete off for sensitive fields.** Input fields that take sensitive data
   other than credentials turn off the browser's autocomplete. Password fields keep pasting, browser
   password helpers and password managers allowed, because blocking them leads to weaker passwords.
-  *Sources:* ISO 27001 A.8.26; ASVS 5.0 (Authentication, 6.2.7).
+  Where an organisation's policy asks for autocomplete to be turned off on password fields as well,
+  this requirement deliberately differs from it (README, section 3 cannot settle the difference,
+  because neither rule is simply stricter): the application records which rule it follows, the
+  reason and who accepted it; an application that turns autocomplete off on password fields records
+  an exception (GOV-05) for this requirement. *Sources:* ISO 27001 A.8.26; ASVS 5.0 (Authentication,
+  6.2.7).
 
 ## Checklist
 
