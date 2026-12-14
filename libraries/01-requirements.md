@@ -1,6 +1,6 @@
 # 01 Requirements for Libraries
 
-Part of the Secure Development Requirements for Libraries, version 0.14 (draft), 2026-12-07. Read
+Part of the Secure Development Requirements for Libraries, version 0.15 (draft), 2026-12-14. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -212,9 +212,9 @@ done once per repository; the section "The Person's Part" lists all of it.
 - **LIB-11 (MUST) Response expectations stated.** The security policy states honestly what users can
   expect: reports are handled on a best-effort basis, and no response or fix time is guaranteed.
   Users that need guaranteed times deal with vulnerabilities in the library in their own product.
-  Where support for the library is ever offered commercially, the full requirements apply instead
-  (README, section 2). *Who:* agent writes it. *Sources:* ISO/IEC 29147; OSPS Baseline
-  (Vulnerability Management).
+  Where support for the library is ever offered commercially, or the library is maintained by an
+  organisation, the full requirements apply instead (README, section 2). *Who:* agent writes it.
+  *Sources:* ISO/IEC 29147; OSPS Baseline (Vulnerability Management).
 - **VUL-05 (MUST) Security advisories.** When a vulnerability is fixed, users are told in a security
   advisory: the affected versions, the fixed version, the severity and what users should do. Where
   the EU Cyber Resilience Act applies to the library, its reporting duties are followed. *Who:*

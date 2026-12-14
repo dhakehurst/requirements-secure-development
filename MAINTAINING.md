@@ -61,6 +61,7 @@ texts are sold by ISO and national bodies.
 | ISO/IEC 5230 | no edition | 2020 | 2026-11-25 | L, A | https://www.iso.org/standard/81039.html |
 | ISO/IEC 18974 | no edition | 2023 | 2026-11-25 | L, A | https://www.iso.org/standard/86450.html |
 | IEC 62443-4-1 | no edition | 2018 | 2026-11-25 | L, A | https://webstore.iec.ch/en/publication/33615 |
+| NIST SP 800-207 | no edition | final (August 2020) | 2026-12-09 | A | https://csrc.nist.gov/pubs/sp/800/207/final |
 | SSDF | 1.1 (SP 800-218) | 1.1; 1.2 is a draft (SP 800-218 Rev. 1, December 2025) | 2026-11-25 | L, A | https://csrc.nist.gov/pubs/sp/800/218/r1/ipd |
 | BSI TR-03185 | no version | part 1 (2024) | 2026-11-25 | A | https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr03185/TR-03185_node.html |
 | BSI TR-03183-2 | 2.1.0 | 2.1.0 (3 September 2025) | 2026-11-25 | L, A | https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr03183/TR-03183_node.html |
@@ -126,10 +127,10 @@ them states the reason in its merge request, and updates this section.
 - **D1 Two sets with the same ids.** Libraries and applications need different amounts of process,
   but a requirement means the same in both. An id is never reused for a different requirement.
 - **D2 The library set is the minimum.** It holds only requirements that protect the library's
-  users, each MUST, each saying who does it, with as little ongoing work as possible for the
-  person. Everything else is guidance for code agents (document 02), which costs the person
-  nothing. Only commercial support moves a library to the fuller requirements of the application
-  set.
+  users, each MUST, each saying who does it, with as little ongoing work as possible for the person.
+  Everything else is guidance for code agents (document 02), which costs the person nothing. Only
+  commercial support, or maintenance by an organisation (D18), moves a library to the fuller
+  requirements of the application set.
 - **D3 One person and code agents is always enough.** The sets never require a second person or a
   minimum number of maintainers, because the work is often done by one volunteer. The number of
   volunteers makes no difference; commercial support does.
@@ -209,6 +210,30 @@ them states the reason in its merge request, and updates this section.
   it; publishing secrets are given only to the release job (BLD-04), which runs on the main branch
   after the person's approval, and every change on the in-work branch has been reviewed by a
   separate session.
+- **D18 Applications maintained by an organisation count as commercially supported.** An application
+  that an organisation develops or maintains, for its own use or for others, is treated like one
+  whose support is offered commercially: the calendar periods and time limits apply (applications
+  README, section 6). An organisation can plan and staff recurring work, so the reason for D4 and
+  D16, a time limit that a volunteer cannot promise, does not apply. Organisations commonly ask for
+  yearly training, monthly reviews of third-party components and fixed times for handling
+  vulnerabilities, and an application that follows the set has to be able to meet them. Requirements
+  that set a period only for such applications say so. For the same reason, such an application does
+  not follow the one-person profile (document 05). The same holds for a library maintained by an
+  organisation, which follows the core, agent and quality documents of the application set
+  (libraries README, section 2).
+- **D19 A person approves every merge in an organisation's application.** For an application
+  maintained by an organisation (D18), every change to a protected branch is approved by a person
+  who is a code owner, and an agent review is an additional check only (SRC-05). Organisations
+  commonly require this, and they have more than one person, so the reason for D3 does not apply.
+  The approval is also needed for changes to an in-work branch and for emergency changes (CHG-03).
+  D3, D7 and D17 stay as they are for voluntary work. Because the hosting platform does not let an
+  account approve its own merge request, changes are then pushed from an account other than the
+  approver's, for example an agent's own account.
+- **D20 Signing keys of an organisation's application stay in an HSM or KMS.** For an application
+  maintained by an organisation (D18), signing keys are kept in a hardware security module or a key
+  management service, not in the CI system's secrets (BLD-06), because a key that cannot be exported
+  cannot be copied by a compromised CI job. Releases are still signed and published from CI only.
+  D14 stays as it is for voluntary work, where such a service may cost money.
 
 ## 5. Editing Rules
 
