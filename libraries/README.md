@@ -1,6 +1,6 @@
 # Secure Development Requirements for Libraries
 
-Version 0.14 (draft), 2026-12-07
+Version 0.15 (draft), 2026-12-14
 
 ## 1. Purpose
 
@@ -41,8 +41,11 @@ use.
 | [Adoption guide](adoption-guide.md) | how to bring a repository into line, and the person's steps | (none) |
 
 The ids are the same as in the set for applications, so that a requirement means the same in both.
-Where support for a library is ever offered commercially, it applies instead the core, agent and
-quality documents (01 to 03) of the set for applications, with these documents.
+Where support for a library is ever offered commercially, or the library is maintained by an
+organisation and not by volunteers, it applies instead the core, agent and quality documents (01 to
+03) of the set for applications, with these documents. What those documents say about an application
+maintained by an organisation then applies to the library, and where the two sets differ, the
+stricter requirement applies.
 
 Third-party dependencies, including the language runtime and its standard library, are not required
 to meet these requirements: they are checked when added (DEP-03) and scanned (DEP-05).

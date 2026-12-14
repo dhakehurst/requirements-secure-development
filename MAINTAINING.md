@@ -127,10 +127,10 @@ them states the reason in its merge request, and updates this section.
 - **D1 Two sets with the same ids.** Libraries and applications need different amounts of process,
   but a requirement means the same in both. An id is never reused for a different requirement.
 - **D2 The library set is the minimum.** It holds only requirements that protect the library's
-  users, each MUST, each saying who does it, with as little ongoing work as possible for the
-  person. Everything else is guidance for code agents (document 02), which costs the person
-  nothing. Only commercial support moves a library to the fuller requirements of the application
-  set.
+  users, each MUST, each saying who does it, with as little ongoing work as possible for the person.
+  Everything else is guidance for code agents (document 02), which costs the person nothing. Only
+  commercial support, or maintenance by an organisation (D18), moves a library to the fuller
+  requirements of the application set.
 - **D3 One person and code agents is always enough.** The sets never require a second person or a
   minimum number of maintainers, because the work is often done by one volunteer. The number of
   volunteers makes no difference; commercial support does.
@@ -217,7 +217,9 @@ them states the reason in its merge request, and updates this section.
   D16, a time limit that a volunteer cannot promise, does not apply. Organisations commonly ask for
   yearly training, monthly reviews of third-party components and fixed times for handling
   vulnerabilities, and an application that follows the set has to be able to meet them. Requirements
-  that set a period only for such applications say so.
+  that set a period only for such applications say so. The same holds for a library maintained by an
+  organisation, which follows the core, agent and quality documents of the application set
+  (libraries README, section 2).
 - **D19 A person approves every merge in an organisation's application.** For an application
   maintained by an organisation (D18), every change to a protected branch is approved by a person
   who is a code owner, and an agent review is an additional check only (SRC-05). Organisations
