@@ -219,7 +219,9 @@ refuses status and check writes), a required CI job is the review check instead:
 
 Where all changes are posted with one account, the platform cannot tell the author from the
 reviewer. The separation then rests on the record naming the reviewer session, which is a session of
-its own and never a sub-agent of the writing session, and on the agent rules.
+its own and never a sub-agent of the writing session, and on the agent rules. For an application
+maintained by an organisation, the review check does not replace the approval by a code owner
+(SRC-05).
 
 ## Kotlin: Regenerating Dependency Verification Data
 

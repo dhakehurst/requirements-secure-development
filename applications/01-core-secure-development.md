@@ -147,11 +147,12 @@ apply as listed in the README.
 - **SRC-04 (MUST) Protected branches.** The main branch, release branches and in-work branches are
   protected: no direct pushes, no force pushes, no deletion; changes arrive only through a reviewed
   merge request whose automated checks passed. Where all changes are pushed with one person's
-  account, the protection requires the review check of SRC-12 instead of an approval. An in-work
-  branch (a branch where reviewed changes collect before they are merged into the main branch for a
-  release) has the same protection and required checks as the main branch, and no release is made
-  from it. *Evidence:* branch protection settings. *Sources:* ISO 27001 A.8.4, A.8.32; SSDF PS.1;
-  OSPS Baseline (Access Control); SLSA source track.
+  account, the protection requires the review check of SRC-12 instead of an approval; this does not
+  apply to an application maintained by an organisation, where a code owner approves (SRC-05). An
+  in-work branch (a branch where reviewed changes collect before they are merged into the main
+  branch for a release) has the same protection and required checks as the main branch, and no
+  release is made from it. *Evidence:* branch protection settings. *Sources:* ISO 27001 A.8.4,
+  A.8.32; SSDF PS.1; OSPS Baseline (Access Control); SLSA source track.
 - **SRC-05 (MUST) Every change reviewed by another session or person.** Every change to a protected
   branch, whether written by a person or by a code agent, is reviewed before it is merged, by a
   reviewer other than its author: a separate code agent session or a person (README, working model).
@@ -200,12 +201,12 @@ apply as listed in the README.
   sets, or a required CI job that passes only when the latest review record from an account with
   write access names the current head commit and its result is approve (adoption guide, "The Review
   Check"). Any new commit fails the check until it is reviewed. Where all changes are pushed with
-  one person's account, this required check takes the place of a required approval, because the
-  hosting platform does not let an account approve its own merge request; the separation of author
-  and reviewer then rests on the review record and on the agent rules (AGT-05, AGT-15). The check is
-  set as a result of the review, never by the session that wrote the change. *Evidence:* review
-  comments and check results on merge requests; branch protection settings. *Sources:* ISO 27001
-  A.8.32; SSDF PW.7; SLSA source track.
+  one person's account, and the application is not maintained by an organisation (SRC-05), this
+  required check takes the place of a required approval, because the hosting platform does not let
+  an account approve its own merge request; the separation of author and reviewer then rests on the
+  review record and on the agent rules (AGT-05, AGT-15). The check is set as a result of the review,
+  never by the session that wrote the change. *Evidence:* review comments and check results on merge
+  requests; branch protection settings. *Sources:* ISO 27001 A.8.32; SSDF PW.7; SLSA source track.
 - **SRC-13 (MUST) Repository backed up.** A copy of the repository, with its full history, branches
   and tags, is kept outside the hosting platform and updated at least monthly, and restoring it is
   tried at least once a year. For an application maintained voluntarily, the copy is instead updated
@@ -466,7 +467,9 @@ apply as listed in the README.
   security fix) MAY be merged once the automated checks and the review check (SRC-12) have passed,
   before the person review that CHG-02 asks for. The person review follows before the next release,
   or within five working days where support for the application is offered commercially, and the
-  reason is recorded. *Sources:* ISO 27001 A.8.32.
+  reason is recorded. For an application maintained by an organisation, a code owner still approves
+  the change before it is merged (SRC-05); only the review of CHG-02 MAY follow. *Sources:* ISO
+  27001 A.8.32.
 - **CHG-04 (MUST) Operating rules followed for updates.** Where the software runs in an
   organisation's production environment, an update of it follows that organisation's rules for
   changing systems in operation (for example announcement, maintenance window, approval and a way
