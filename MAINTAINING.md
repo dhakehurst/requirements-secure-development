@@ -218,6 +218,13 @@ them states the reason in its merge request, and updates this section.
   yearly training, monthly reviews of third-party components and fixed times for handling
   vulnerabilities, and an application that follows the set has to be able to meet them. Requirements
   that set a period only for such applications say so.
+- **D19 A person approves every merge in an organisation's application.** For an application
+  maintained by an organisation (D18), every change to a protected branch is approved by a person
+  who is a code owner, and an agent review is an additional check only (SRC-05). Organisations
+  commonly require this, and they have more than one person, so the reason for D3 does not apply. D3
+  and D7 stay as they are for voluntary work. Because the hosting platform does not let an account
+  approve its own merge request, changes are then pushed from an account other than the approver's,
+  for example an agent's own account.
 
 ## 5. Editing Rules
 

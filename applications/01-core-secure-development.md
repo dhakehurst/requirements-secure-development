@@ -157,8 +157,14 @@ apply as listed in the README.
   reviewer other than its author: a separate code agent session or a person (README, working model).
   A sub-agent of the author's session is not a separate session. The review checks correctness and
   security, including the items in COD-01, and its result is recorded as SRC-12 says. A change
-  marked as a security change is also reviewed by a person (CHG-02). *Evidence:* review records on
-  merge requests. *Sources:* ISO 27001 A.8.28, A.8.32; SSDF PW.7; IEC 62443-4-1 SI, SVV.
+  marked as a security change is also reviewed by a person (CHG-02). For an application maintained
+  by an organisation (README, section 6), every change to a protected branch is also approved,
+  before it is merged, by a person named as a code owner of the files it changes (for example in a
+  `CODEOWNERS` file) who is not its author, and branch protection requires that approval (SRC-04);
+  an agent review is then an additional check, never the approval. Because the hosting platform does
+  not let an account approve its own merge request, such changes are pushed from an account other
+  than the approver's (for example the agent's own account). *Evidence:* review records on merge
+  requests. *Sources:* ISO 27001 A.8.28, A.8.32; SSDF PW.7; IEC 62443-4-1 SI, SVV.
 - **SRC-06 (MUST) Person approves security settings.** Changes to security settings of the
   repository, the CI system or the release process (branch protection, access rights, signing keys,
   CI secrets, release workflows, agent permissions) are approved by a person, and SHOULD be approved
