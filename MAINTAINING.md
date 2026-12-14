@@ -217,7 +217,8 @@ them states the reason in its merge request, and updates this section.
   D16, a time limit that a volunteer cannot promise, does not apply. Organisations commonly ask for
   yearly training, monthly reviews of third-party components and fixed times for handling
   vulnerabilities, and an application that follows the set has to be able to meet them. Requirements
-  that set a period only for such applications say so. The same holds for a library maintained by an
+  that set a period only for such applications say so. For the same reason, such an application does
+  not follow the one-person profile (document 05). The same holds for a library maintained by an
   organisation, which follows the core, agent and quality documents of the application set
   (libraries README, section 2).
 - **D19 A person approves every merge in an organisation's application.** For an application

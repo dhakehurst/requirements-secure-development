@@ -31,12 +31,12 @@ process, so some requirements are about the software itself.
 | [A1 Kotlin and Gradle annex](A1-kotlin-multiplatform-annex.md) | the repository uses Kotlin (Multiplatform or JVM only) and Gradle | KMP |
 | [Adoption guide](adoption-guide.md) | the repository existed before these requirements were applied | (none) |
 
-An application's own libraries (maintained by the same owner) follow the set for libraries; one
-used only by its owner's own applications and libraries MAY be private (libraries README, section
-1). A public application depends only on publicly available components, so that anyone can build it
-and its tests can run on every contribution.
-Third-party dependencies, including the language runtime and its standard library, are assessed and
-monitored but are not required to meet these requirements (DEP-12). Any application MAY follow the
+An application's own libraries (maintained by the same owner) follow the set for libraries; one used
+only by its owner's own applications and libraries MAY be private (libraries README, section 1). A
+public application depends only on publicly available components, so that anyone can build it and
+its tests can run on every contribution. Third-party dependencies, including the language runtime
+and its standard library, are assessed and monitored but are not required to meet these requirements
+(DEP-12). Any application that is not maintained by an organisation (section 6) MAY follow the
 **one-person profile** in document 05 instead of the full set, so that one person working with code
 agents is always enough.
 

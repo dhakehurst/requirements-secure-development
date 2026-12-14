@@ -8,16 +8,17 @@ sources.
 
 Applies, with documents 01 to 03, to every repository in this set: it delivers software that people
 run: a desktop or mobile application, a command-line tool, a server or a web service. Any
-application MAY follow the one-person profile below.
+application that is not maintained by an organisation MAY follow the one-person profile below.
 
 ## One-Person Profile
 
-Any application MAY follow the one-person profile, whatever the number of people who take part, so
-that one person working with code agents is always enough to meet the requirements, and nothing more
-is asked of volunteers. It is used instead of all of documents 01 to 03, 05, 06 and 07. Under this
-profile, the requirements listed below stay as they are, and every other MUST of those documents
-counts as SHOULD. The choice is recorded (GOV-03). Requirements of documents 06 and 07 in the list
-apply only where those documents apply.
+Any application that is not maintained by an organisation (README, section 6) MAY follow the
+one-person profile, whatever the number of people who take part, so that one person working with
+code agents is always enough to meet the requirements, and nothing more is asked of volunteers. It
+is used instead of all of documents 01 to 03, 05, 06 and 07. Under this profile, the requirements
+listed below stay as they are, and every other MUST of those documents counts as SHOULD. The choice
+is recorded (GOV-03). Requirements of documents 06 and 07 in the list apply only where those
+documents apply.
 
 The profile keeps what protects users and the repository most: control of the repository and of
 releases, review of every change and person review of security changes, no secrets, the main secure
