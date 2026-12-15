@@ -15,6 +15,7 @@ editing, and the sources to watch. Read it before proposing a change.
 | `MAINTAINING.md` | This file |
 | `AGENTS.md` | Instructions for code agents that work in this repository |
 | `CLAUDE.md` | Points Claude Code to `AGENTS.md` |
+| `CONTRIBUTING.md` | How to propose a change, for contributors outside the repository |
 | `SECURITY.md` | How to report a security problem in the texts or the repository |
 
 ## 2. Reviewing for Accuracy
