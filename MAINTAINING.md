@@ -15,6 +15,7 @@ editing, and the sources to watch. Read it before proposing a change.
 | `MAINTAINING.md` | This file |
 | `AGENTS.md` | Instructions for code agents that work in this repository |
 | `CLAUDE.md` | Points Claude Code to `AGENTS.md` |
+| `SECURITY.md` | How to report a security problem in the texts or the repository |
 
 ## 2. Reviewing for Accuracy
 
@@ -271,6 +272,8 @@ steer those agents. The repository therefore keeps these protections:
   (`.github/workflows/check.yml`). The repository holds no binaries and no secrets.
 - **References.** Other repositories refer to a full commit hash (D11), so moving a branch cannot
   change the text they use.
+- **Reports.** `SECURITY.md` asks for security problems to be reported privately, through the
+  platform's private vulnerability reporting, which the owner turns on.
 
 From version 1.0, when changes are proposed as merge requests, the owner also sets up:
 
