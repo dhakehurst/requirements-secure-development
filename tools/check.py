@@ -7,12 +7,14 @@ It checks, for each set (libraries/, applications/):
   1. every requirement is defined once in the set;
   2. each document's checklist lists exactly the requirements defined in that document, with the
      same level and title;
-  3. the one-person profile (applications, document 05) lists only requirements that exist in the
-     document it names, with the same title;
+  3. the voluntary maintenance profile (applications, document 08) lists only requirements that
+     exist in the document it names, with the same title;
   4. every requirement id mentioned anywhere in the set is defined in the set or retired (a line
      that says an id is "used only in the set for" the other set is skipped);
   5. every document of the set states the same version as the set's README;
-  6. no line is longer than 100 characters, except table rows and lines in code blocks.
+  6. no line is longer than 100 characters, except table rows and lines in code blocks;
+  7. the requirement documents of the applications set (01 to 07 and the annexes) do not say who
+     maintains the software: relaxations for voluntary work are only in document 08 (D21).
 
 It exits with status 1 and lists the problems if any check fails.
 """
@@ -35,6 +37,11 @@ README_VERSION = re.compile(r"^Version ([0-9.]+ \(draft\)|[0-9.]+), ")
 DOC_VERSION = re.compile(r"version ([0-9.]+ \(draft\)|[0-9.]+), ")
 
 # Ids of other schemes that look like requirement ids (for example OSPS control ids).
+# Phrases that only document 08, the READMEs and MAINTAINING.md may use in the applications set.
+CONDITIONS = re.compile(r"maintained voluntarily|maintained by an organisation|offered commercially",
+                        re.IGNORECASE)
+CONDITION_FREE = re.compile(r"^(0[1-7]|A\d)-")
+
 FOREIGN = re.compile(rf"OSPS-{ID}|CWE-\d+|[A-Z]{{2,4}}-\d{{2}}\.\d{{2}}")
 
 problems = []
@@ -105,7 +112,7 @@ def check_set(name):
                     if rid in checklists[doc]:
                         problem(doc, no, f"{rid} is in the checklist twice")
                     checklists[doc][rid] = (level.strip(), title.strip(), no)
-            elif heading == "One-Person Profile":
+            elif heading == "Requirements That Stay MUST":
                 m = PROFILE_ROW.match(line)
                 if m:
                     rid, _level, title, number = m.groups()
@@ -159,6 +166,18 @@ def check_set(name):
             for rid in MENTION.findall(FOREIGN.sub("", line)):
                 if rid not in known:
                     problem(doc, no, f"{rid} is mentioned but not defined in the {name} set")
+
+    # 7. Requirement documents of the applications set carry no maintenance conditions.
+    if name == "applications":
+        for doc, lines in text.items():
+            if not CONDITION_FREE.match(doc.name):
+                continue
+            joined = [f"{line} {lines[no] if no < len(lines) else ''}" for no, line in
+                      enumerate(lines, 1)]
+            for no, both in enumerate(joined, 1):
+                m = CONDITIONS.search(" ".join(both.split()))
+                if m and m.start() < len(" ".join(lines[no - 1].split())):
+                    problem(doc, no, f"'{m.group(0)}' belongs in document 08 (D21)")
 
     # 5. Versions agree.
     readme = folder / "README.md"

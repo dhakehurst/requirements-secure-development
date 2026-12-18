@@ -10,7 +10,7 @@ editing, and the sources to watch. Read it before proposing a change.
 |------|---------|
 | `README.md` | How other repositories use the sets; versions |
 | `libraries/` | The set for libraries: README, 01 requirements, 02 guidance for code agents, A1 Kotlin and Gradle annex, adoption guide |
-| `applications/` | The set for applications: README, 01 core, 02 code agents, 03 quality, 05 applications and services (with the one-person profile), 06 LLM software, 07 tool qualification support, A1 Kotlin and Gradle annex, adoption guide |
+| `applications/` | The set for applications: README, 01 core, 02 code agents, 03 quality, 05 applications and services, 06 LLM software, 07 tool qualification support, 08 voluntary maintenance profile, A1 Kotlin and Gradle annex, adoption guide |
 | `tools/check.py` | Consistency check, run by CI on every push and merge request |
 | `MAINTAINING.md` | This file |
 | `AGENTS.md` | Instructions for code agents that work in this repository |
@@ -127,19 +127,27 @@ These are the main decisions behind the sets, with their reasons. A change that 
 them states the reason in its merge request, and updates this section.
 
 - **D1 Two sets with the same ids.** Libraries and applications need different amounts of process,
-  but a requirement means the same in both. An id is never reused for a different requirement.
+  but the same id means the same subject in both sets. The level and the detail of a requirement can
+  differ, because each set is written for its own case: the library set for volunteers (D2), the
+  application set for an organisation or commercial support (D21). An id is never reused for a
+  different requirement.
 - **D2 The library set is the minimum.** It holds only requirements that protect the library's
   users, each MUST, each saying who does it, with as little ongoing work as possible for the person.
   Everything else is guidance for code agents (document 02), which costs the person nothing. Only
   commercial support, or maintenance by an organisation (D18), moves a library to the fuller
-  requirements of the application set.
+  requirements: the application set without document 05, with the library-only requirements
+  (libraries README, section 2).
 - **D3 One person and code agents is always enough.** The sets never require a second person or a
-  minimum number of maintainers, because the work is often done by one volunteer. The number of
-  volunteers makes no difference; commercial support does.
-- **D4 No response or fix times for voluntary work.** Libraries (LIB-11) and voluntarily maintained
-  applications (VUL-10) handle reports on a best-effort basis. Fixed times, including a fallback
-  disclosure deadline, were rejected because they are a time limit that a volunteer cannot promise.
-  Users that need guaranteed times handle the risk in their own product.
+  minimum number of maintainers, because the work is often done by one volunteer, and an
+  organisation may also give a component to one person. Where a code owner approves every change
+  (D19), a person MAY approve what a code agent wrote at their direction, so one person working with
+  code agents is still enough. The number of people makes no difference; commercial support or
+  maintenance by an organisation does (D18).
+- **D4 No response or fix times for voluntary work.** Libraries (LIB-11) and applications under the
+  voluntary maintenance profile (document 08: VUL-02, VUL-04, VUL-10) handle reports on a
+  best-effort basis. Fixed times, including a fallback disclosure deadline, were rejected because
+  they are a time limit that a volunteer cannot promise. Users that need guaranteed times handle the
+  risk in their own product.
 - **D5 Only general standards.** The sets cite general or multi-sector standards only. Sector
   standards are not cited, because citing them would reveal where the sets, or the software built
   with them, are used. The library set has no tool qualification document for the same reason; its
@@ -158,7 +166,9 @@ them states the reason in its merge request, and updates this section.
   is the check, bound to the exact head commit and an exact result line, so that a conditional
   approval or an outdated review does not pass. With one account, the platform cannot tell author
   and reviewer apart, so the separation rests on the record naming the reviewer session and on the
-  agent rules; a sub-agent of the author shares its session and is not a separate one.
+  agent rules; a sub-agent of the author shares its session and is not a separate one. This review
+  check takes the place of an approval only in the library set and under the voluntary maintenance
+  profile; otherwise a code owner also approves (D19).
 - **D8 OSPS Baseline Level 1 for libraries, not Level 2.** The library set meets Level 1 (libraries
   README, section 8), so a library can claim it. Level 2 expects at least two maintainers and a
   response timeframe, which conflicts with D3 and D4.
@@ -181,9 +191,10 @@ them states the reason in its merge request, and updates this section.
   agency LLM03, LLM07 system prompt leakage LLM08 (hidden context exposure), LLM08 vector and
   embedding LLM09, LLM09 misinformation LLM07, LLM10 unbounded consumption LLM06.
 - **D14 Releases are published from CI only.** Publishing from a person's own computer was
-  considered and rejected: a release built and signed in CI can be traced to its source, and after
-  a one-off setup each release is one approval. The signing key is a release-only key held in the
-  CI system's protected secrets, not a personal key (BLD-06, LIB-01, KMP-21).
+  considered and rejected: a release built and signed in CI can be traced to its source, and after a
+  one-off setup each release is one approval. In the library set and under the voluntary maintenance
+  profile, the signing key is a release-only key held in the CI system's protected secrets, not a
+  personal key (BLD-06, LIB-01, KMP-21); otherwise it is kept in an HSM or KMS (D20).
 - **D15 Private libraries for the owner's own software; public software uses public components.**
   A library used only by its owner's own applications and libraries MAY be private, and follows
   the library set with the items that exist for public open source projects marked n/a (LIB-12 to
@@ -199,8 +210,9 @@ them states the reason in its merge request, and updates this section.
   reviewed before each major release (GOV-04), and the person review of an emergency change follows
   before the next release (CHG-03). A recorded assessment that a vulnerability does not affect the
   software has no expiry date; it is checked again on events (DEP-05, DEP-06). A fixed period is a
-  time limit that a volunteer cannot promise, for the same reason as D4. Where support is offered
-  commercially, the calendar periods apply.
+  time limit that a volunteer cannot promise, for the same reason as D4. These relaxations are
+  listed in the voluntary maintenance profile (document 08, D21); otherwise the calendar periods of
+  the requirements apply.
 - **D17 In-work branches; the person approves on the release merge request.** Reviewed changes MAY
   collect on an in-work branch that is protected like the main branch, and nothing is released from
   it (SRC-04). The person's approval of changes to CI, publishing, signing and agent files (SRC-05;
@@ -211,31 +223,41 @@ them states the reason in its merge request, and updates this section.
   risk accepted is that such a change runs in CI on the in-work branch before the person has seen
   it; publishing secrets are given only to the release job (BLD-04), which runs on the main branch
   after the person's approval, and every change on the in-work branch has been reviewed by a
-  separate session.
-- **D18 Applications maintained by an organisation count as commercially supported.** An application
-  that an organisation develops or maintains, for its own use or for others, is treated like one
-  whose support is offered commercially: the calendar periods and time limits apply (applications
-  README, section 6). An organisation can plan and staff recurring work, so the reason for D4 and
-  D16, a time limit that a volunteer cannot promise, does not apply. Organisations commonly ask for
-  yearly training, monthly reviews of third-party components and fixed times for handling
-  vulnerabilities, and an application that follows the set has to be able to meet them. Requirements
-  that set a period only for such applications say so. For the same reason, such an application does
-  not follow the one-person profile (document 05). The same holds for a library maintained by an
-  organisation, which follows the core, agent and quality documents of the application set
-  (libraries README, section 2).
-- **D19 A person approves every merge in an organisation's application.** For an application
-  maintained by an organisation (D18), every change to a protected branch is approved by a person
-  who is a code owner, and an agent review is an additional check only (SRC-05). Organisations
-  commonly require this, and they have more than one person, so the reason for D3 does not apply.
-  The approval is also needed for changes to an in-work branch and for emergency changes (CHG-03).
-  D3, D7 and D17 stay as they are for voluntary work. Because the hosting platform does not let an
-  account approve its own merge request, changes are then pushed from an account other than the
-  approver's, for example an agent's own account.
-- **D20 Signing keys of an organisation's application stay in an HSM or KMS.** For an application
-  maintained by an organisation (D18), signing keys are kept in a hardware security module or a key
-  management service, not in the CI system's secrets (BLD-06), because a key that cannot be exported
-  cannot be copied by a compromised CI job. Releases are still signed and published from CI only.
-  D14 stays as it is for voluntary work, where such a service may cost money.
+  separate session. Outside the voluntary maintenance profile, a code owner also approves each
+  change on the in-work branch (D19).
+- **D18 Software maintained by an organisation uses the full requirements.** An application that an
+  organisation develops or maintains, for its own use or for others, or whose support is offered
+  commercially, does not use the voluntary maintenance profile (document 08): the calendar periods
+  and time limits of the requirements apply. An organisation can plan and staff recurring work, so
+  the reason for D4 and D16, a time limit that a volunteer cannot promise, does not apply.
+  Organisations commonly ask for yearly training, monthly reviews of third-party components and
+  fixed times for handling vulnerabilities, and software that follows the set has to be able to meet
+  them. A library maintained by an organisation, or with commercial support, follows the application
+  set without document 05, with the library-only requirements (libraries README, section 2).
+- **D19 A code owner approves every merge.** Outside the voluntary maintenance profile, every change
+  to a protected branch is approved by a person who is a code owner and did not write it, and an
+  agent review is an additional check only (SRC-05). Organisations commonly require this. A person
+  MAY approve what a code agent wrote at their direction, so one person with code agents is still
+  enough (D3); a change a person wrote themselves needs another code owner. The approval is also
+  needed for changes to an in-work branch and for emergency changes (CHG-03). Because the hosting
+  platform does not let an account approve its own merge request, changes are pushed from an account
+  other than the approver's, for example an agent's own account. Under the profile, and in the
+  library set, D7 and D17 apply instead.
+- **D20 Signing keys stay in an HSM or KMS.** Outside the voluntary maintenance profile, signing
+  keys are kept in a hardware security module or a key management service, not in the CI system's
+  secrets (BLD-06), because a key that cannot be exported cannot be copied by a compromised CI job.
+  Releases are still signed and published from CI only (D14). Under the profile, and in the library
+  set, the release-only key of D14 MAY be kept in CI secrets, because such a service may cost money.
+  - **D21 Requirements without conditions; one profile for voluntary work.** Each requirement of the
+  application set is written once, at the level that an organisation or commercial support needs,
+  and says nothing about who maintains the software. A requirement with clauses such as "where
+  support is offered commercially" made a reader work out which version applied, and an auditor
+  could not see the whole requirement in one place. Everything relaxed for voluntary work is listed
+  in the voluntary maintenance profile (document 08), which also holds the list of requirements that
+  stay MUST. It replaced the one-person profile of document 05, whose name was misleading: it
+  applied whatever the number of people, and what it did was reduce the work for volunteers.
+  `tools/check.py` keeps such conditions out of the requirement documents. The library set stays a
+  set of its own (D2), leaner than the profile, because a library needs less process.
 
 ## 5. Editing Rules
 
@@ -283,9 +305,10 @@ Sources that are expected to change, and what to do when they do.
 ## 7. Checks
 
 `tools/check.py` runs in CI (`.github/workflows/check.yml`) and can be run locally with
-`python3 tools/check.py`. It checks that ids are defined once, that checklists and the one-person
-profile match the requirements, that every id mentioned exists, that versions agree, and the line
-length. It does not check meaning or sources; that is the review of section 2.
+`python3 tools/check.py`. It checks that ids are defined once, that checklists and the voluntary
+maintenance profile match the requirements, that every id mentioned exists, that versions agree,
+that the requirement documents of the application set say nothing about who maintains the software
+(D21), and the line length. It does not check meaning or sources; that is the review of section 2.
 
 ## 8. Protecting This Repository
 
