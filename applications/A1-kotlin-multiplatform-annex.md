@@ -1,6 +1,6 @@
 # A1 Kotlin and Gradle Annex
 
-Part of the Secure Development Requirements for Applications, version 0.12 (draft), 2026-12-07. Read
+Part of the Secure Development Requirements for Applications, version 0.13 (draft), 2026-12-18. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -13,9 +13,9 @@ targets do not apply. It adds no new requirements, but some entries are stricter
 requirement they implement, and say so. It says how the requirements of the other documents are met
 in such a repository, so that every repository does it the same way. Each entry names the
 requirement it implements. Where an entry here is not followed, the requirement still applies and
-has to be met another way. Under a profile that turns a MUST into a SHOULD (the one-person profile),
-an entry here has the level of the requirement it implements. KMP-21 is used only in the set for
-libraries.
+has to be met another way. Under a profile that turns a MUST into a SHOULD (the voluntary
+maintenance profile, document 08), an entry here has the level of the requirement it implements.
+KMP-21 is used only in the set for libraries.
 
 Tool and plug-in names are given as examples of what is in common use. Use the current maintained
 version, and check that a named option still exists in that version before relying on it.
@@ -123,8 +123,8 @@ version, and check that a named option still exists in that version before relyi
   security fixes. *Implements:* APP-08, DEP-06.
 - **KMP-23 (MUST) Web targets hosted safely.** JS and wasm applications served from a web server use
   a content security policy and the other headers of APP-12, and do not load scripts from other
-  origins unless they are pinned with subresource integrity. This is stricter than APP-12, which is
-  a SHOULD. *Implements:* APP-12, DEP-02.
+  origins unless they are pinned with subresource integrity. This is stricter than APP-12.
+  *Implements:* APP-12, DEP-02.
 
 ## Checklist
 

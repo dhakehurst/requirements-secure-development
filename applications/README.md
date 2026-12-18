@@ -1,6 +1,6 @@
 # Secure Development Requirements for Applications
 
-Version 0.12 (draft), 2026-12-07
+Version 0.13 (draft), 2026-12-18
 
 ## 1. Purpose
 
@@ -18,6 +18,11 @@ requirements are met, which are not, and why.
 The requirements are mostly about the development process. The software is the end result of that
 process, so some requirements are about the software itself.
 
+A claim that software developed to these requirements meets a standard holds only where the
+voluntary maintenance profile (document 08) is not used, and only as far as the requirements cover
+that standard: each requirement names its sources (section 8), but this set has no table yet that
+shows that the whole of any standard is covered.
+
 ## 2. The Documents
 
 | Document | Applies | Ids |
@@ -25,20 +30,24 @@ process, so some requirements are about the software itself.
 | [01 Core secure development](01-core-secure-development.md) | always | GOV, DES, SRC, COD, DEP, BLD, TST, CHG, VUL, PRD |
 | [02 Development by AI code agents](02-ai-code-agents.md) | always (development is done mainly by code agents) | AGT |
 | [03 Quality](03-quality.md) | always | QPL, QCM, QCR, QDO, QRI |
-| [05 Applications and services](05-applications-and-services.md) | always (includes the one-person profile) | APP |
+| [05 Applications and services](05-applications-and-services.md) | always | APP |
 | [06 Software that uses LLMs](06-llm-software.md) | the software sends data to a language model, uses retrieval, or lets a model call tools | AI |
 | [07 Tool qualification support](07-tool-qualification-support.md) | the application may be used to develop or verify safety-related systems | TQS |
+| [08 Voluntary maintenance profile](08-voluntary-maintenance-profile.md) | MAY be used instead of the levels of the other documents where the application is maintained voluntarily | (none) |
 | [A1 Kotlin and Gradle annex](A1-kotlin-multiplatform-annex.md) | the repository uses Kotlin (Multiplatform or JVM only) and Gradle | KMP |
 | [Adoption guide](adoption-guide.md) | the repository existed before these requirements were applied | (none) |
 
-An application's own libraries (maintained by the same owner) follow the set for libraries; one
-used only by its owner's own applications and libraries MAY be private (libraries README, section
-1). A public application depends only on publicly available components, so that anyone can build it
-and its tests can run on every contribution.
-Third-party dependencies, including the language runtime and its standard library, are assessed and
-monitored but are not required to meet these requirements (DEP-12). Any application MAY follow the
-**one-person profile** in document 05 instead of the full set, so that one person working with code
-agents is always enough.
+An application's own libraries (maintained by the same owner) follow the set for libraries; one used
+only by its owner's own applications and libraries MAY be private (libraries README, section 1). A
+public application depends only on publicly available components, so that anyone can build it and
+its tests can run on every contribution. Third-party dependencies, including the language runtime
+and its standard library, are assessed and monitored but are not required to meet these requirements
+(DEP-12).
+
+The requirements are written for an application maintained by an organisation or with commercial
+support, and say nothing about who maintains it. An application maintained voluntarily (section 6)
+MAY follow the **voluntary maintenance profile** in document 08 instead, which lists what is relaxed
+for volunteers. With or without the profile, one person working with code agents is always enough.
 
 Each requirements document ends with its own checklist. A repository copies the checklists of the
 documents that apply to it into one file and fills them in (GOV-03).
@@ -68,21 +77,23 @@ Development is assumed to be done mainly by code agents, directed by people:
    task, following these requirements.
 3. **A separate code agent session reviews the change.** It is given the change, its reason and
    these requirements, not the reasoning of the session that wrote it. A person MAY review instead
-   or as well. A session never reviews its own change, and a sub-agent of the writing session is not
-   a separate session. The result is recorded as a required check (SRC-12). A change marked as a
-   security change (CHG-02) is reviewed by a person as well, and the owner reviews a sample of
-   agent-reviewed changes each month, or before each release where the application is maintained
-   voluntarily (AGT-20).
-4. **A person approves** anything that changes security settings of the repository, CI or release
+   or as well. A session never reviews its own change, and a sub-agent of the writing session is
+   not a separate session. The result is recorded as a required check (SRC-12). A change marked as
+   a security change (CHG-02) is reviewed by a person as well, and the owner reviews a sample of
+   agent-reviewed changes (AGT-20).
+4. **A person who is a code owner approves the change** before it is merged (SRC-05). The person
+   who directed a code agent MAY approve what it wrote. Under the voluntary maintenance profile
+   (document 08), the review check of step 3 is enough.
+5. **A person approves** anything that changes security settings of the repository, CI or release
    process (SRC-06), every release (BLD-09), every exception (GOV-05), and any step that cannot be
    undone (AGT-14).
 
 Where these documents ask for a "review", a review by a separate agent session meets it, provided
 the review and its result are recorded. Where they ask for a "person", an agent does not meet it.
-Where they ask for a "second person" and only one person works on the repository, or the one-person
-profile is used: for a MUST, the owner records an exception (GOV-05) and reviews the change
-themselves at a later time, separate from the change, with a recorded result; for a SHOULD, a short
-recorded reason is enough.
+Where they ask for a "second person" and only one person works on the repository, or the voluntary
+maintenance profile is used: for a MUST, the owner records an exception (GOV-05) and reviews the
+change themselves at a later time, separate from the change, with a recorded result; for a SHOULD, a
+short recorded reason is enough.
 
 ## 5. Public Repositories
 
@@ -149,6 +160,11 @@ risk.
 - **Secret**: a password, token, private key, API key or other credential.
 - **Sensitive data**: personal data, customer or partner data, export-controlled data, and any data
   classified above "public" by the organisation that owns it.
+- **Maintained voluntarily**: the application is developed and maintained by volunteers, however
+  many take part, and not by an organisation, and no support for it is offered commercially. Only
+  such an application MAY use the voluntary maintenance profile (document 08).
+- **Information security officer**, **data protection officer**: the person the organisation names
+  for that role; where it names no one, the owner.
 
 ## 7. Principles
 
@@ -184,6 +200,7 @@ software development; they do not replace the organisation's own policies.
 | ISO/IEC 29147, 30111 | Vulnerability disclosure; vulnerability handling processes |
 | ISO/IEC 5230, 18974 | OpenChain licence compliance; OpenChain security assurance |
 | IEC 62443-4-1 | Secure product development life cycle requirements (practices SM security management, SR security requirements, SD secure by design, SI secure implementation, SVV security verification and validation testing, DM defect management, SUM security update management, SG security guidelines) |
+| NIST SP 800-207 | Zero Trust Architecture |
 | SSDF | NIST SP 800-218, Secure Software Development Framework 1.1 (practices PO, PS, PW, RV). Version 1.2 (SP 800-218 Rev. 1) was still a draft when this version was written; its practice ids may differ |
 | BSI TR-03185 | German Federal Office for Information Security, Technical Guideline Secure Software Lifecycle |
 | BSI TR-03183-2 | German Federal Office for Information Security, Technical Guideline on SBOMs, version 2.1.0 |

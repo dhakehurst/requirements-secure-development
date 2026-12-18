@@ -1,6 +1,6 @@
 # Adoption Guide for Existing Repositories
 
-Part of the Secure Development Requirements for Applications, version 0.12 (draft), 2026-12-07. Read
+Part of the Secure Development Requirements for Applications, version 0.13 (draft), 2026-12-18. Read
 the [README](README.md) first: it gives the wording rules, the working model, the terms and the
 sources.
 
@@ -22,8 +22,8 @@ private repository, or a folder for this repository in an existing one, with acc
 owner and the agent sessions that work here. Its name is never written in
 public.
 
-1. Decide which documents apply (README, section 2), and whether a profile is used (the one-person
-   profile), and record it (GOV-03).
+1. Decide which documents apply (README, section 2), and whether the voluntary maintenance profile
+   (document 08) is used, and record it (GOV-03).
 2. Copy the checklists of those documents into the repository (for example
    `docs/security/compliance-checklist.md`).
 3. Fill in each line from what can be seen in the repository: build files, CI configuration, scan
@@ -68,12 +68,12 @@ These need little code and close the most common gaps. Each is a separate review
 
 Repository backup (SRC-13), for example: a CI job pushes a mirror (`git clone --mirror`, then `git
 push --mirror`) to a private repository on a second Git host, or to storage that the owner controls.
-For an application maintained voluntarily the job runs as a separate step of the release workflow;
-otherwise on a monthly schedule. It holds one credential, kept in CI secrets, that can write only to
-the copy, and it has no publishing rights (BLD-04). Issues and merge requests are exported with the
-platform's export feature or API. The restore test clones the copy into an empty directory and runs
-the build (BLD-01). Where the copy is kept goes in the private record of a public repository
-(GOV-09).
+The job runs on a monthly schedule, or, under the voluntary maintenance profile (document 08), as a
+separate step of the release workflow. It holds one credential, kept in CI secrets, that can write
+only to the copy, and it has no publishing rights (BLD-04). Issues and merge requests are exported
+with the platform's export feature or API. The restore test clones the copy into an empty directory
+and runs the build (BLD-01). Where the copy is kept goes in the private record of a public
+repository (GOV-09).
 
 ## Private Repositories and Hosting Plans
 
@@ -143,7 +143,7 @@ section 2), including A1-kotlin-multiplatform-annex.md if this repository uses
 Kotlin. Do not copy the requirement texts into this repository.
 
 Do stage 1 of the adoption guide (gap assessment) only:
-- Propose which documents apply and whether the one-person profile is used.
+- Propose which documents apply and whether the voluntary maintenance profile is used.
 - Fill in their checklists from what you can see in the repository, with evidence for each "met".
 - Mark settings you cannot see (MFA, branch protection, access, CI secrets, registry accounts) as
   "not checked". Do not guess.
@@ -219,7 +219,9 @@ refuses status and check writes), a required CI job is the review check instead:
 
 Where all changes are posted with one account, the platform cannot tell the author from the
 reviewer. The separation then rests on the record naming the reviewer session, which is a session of
-its own and never a sub-agent of the writing session, and on the agent rules.
+its own and never a sub-agent of the writing session, and on the agent rules. This is allowed only
+under the voluntary maintenance profile (document 08); otherwise the review check is added to the
+approval by a code owner, and does not replace it (SRC-05).
 
 ## Kotlin: Regenerating Dependency Verification Data
 
