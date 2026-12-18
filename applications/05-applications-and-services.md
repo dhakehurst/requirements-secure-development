@@ -78,6 +78,12 @@ run: a desktop or mobile application, a command-line tool, a server or a web ser
   weaker passwords. An application that turns autocomplete off on password fields, for example to
   follow an organisation's policy, records an exception (GOV-05). *Sources:* ISO 27001 A.8.26; ASVS
   5.0 (Authentication, 6.2.7).
+- **APP-15 (MUST) Transactions complete once, with their status shown.** Where a user action changes
+  something that must happen exactly once (for example an order, an approval, a booking or a
+  transfer), the action is carried out at most once, also when a request is repeated after an
+  interruption or a retry, and the user can see whether it is pending, succeeded or failed.
+  *Evidence:* the design of these actions in the security documentation; tests that repeat a
+  request. *Sources:* ISO 27001 A.8.26; ASVS 5.0 (Validation and Business Logic).
 
 ## Checklist
 
@@ -101,3 +107,4 @@ evidence column follows GOV-09: status, public links and target dates only.
 | APP-12 | MUST | Web security headers | | |
 | APP-13 | MUST | Users told their rights and obligations | | |
 | APP-14 | MUST | Autocomplete off for sensitive fields | | |
+| APP-15 | MUST | Transactions complete once, with their status shown | | |
