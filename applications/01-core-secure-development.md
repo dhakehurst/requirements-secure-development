@@ -431,12 +431,14 @@ apply as listed in the README.
   environment, before each release and after each change that affects security (CHG-02). Findings of
   high or critical severity block the release until they are fixed or have an exception (GOV-05).
   *Sources:* SSDF PW.8; ISO 27001 A.8.29; IEC 62443-4-1 SVV; ASVS 5.0.
-- **TST-11 (MUST) Security test results protected.** Results of security tests and the test data
-  behind them, which can show how the software is built or where it is weak (for example static and
-  dynamic scan reports and penetration test reports), are accessible only to the people and agent
-  sessions that need them, are not attached to public issues or build pages, and are kept as BLD-11
-  requires and deleted at the end of that period. In a public repository, open findings are kept in
-  the private record (GOV-09). *Sources:* ISO 27001 A.5.12, A.8.4, A.8.33.
+- **TST-11 (MUST) Security test results protected.** Results and reports of security tests, and test
+  data kept outside the repository, which can show where the software is weak (for example static
+  and dynamic scan reports, penetration test reports and production-like data sets), are accessible
+  only to the people and agent sessions that need them, are not attached to public issues or build
+  pages, and are kept as BLD-11 requires and deleted at the end of that period. In a public
+  repository, open findings are kept in the private record (GOV-09). Test code and test data in the
+  repository have the same access as the code, and contain no secrets or real sensitive data
+  (SRC-07, TST-06). *Sources:* ISO 27001 A.5.12, A.8.4, A.8.33.
 
 ### Change Management (CHG)
 
