@@ -1,6 +1,6 @@
 # Secure Development Requirements for Libraries
 
-Version 0.14 (draft), 2026-12-07
+Version 0.15 (draft), 2026-12-18
 
 ## 1. Purpose
 
@@ -40,9 +40,14 @@ use.
 | [A1 Kotlin and Gradle annex](A1-kotlin-multiplatform-annex.md) | the repository uses Kotlin (Multiplatform or JVM only) and Gradle | KMP |
 | [Adoption guide](adoption-guide.md) | how to bring a repository into line, and the person's steps | (none) |
 
-The ids are the same as in the set for applications, so that a requirement means the same in both.
-Where support for a library is ever offered commercially, it applies instead the core, agent and
-quality documents (01 to 03) of the set for applications, with these documents.
+The ids are the same as in the set for applications, so that an id means the same subject in both;
+the level and the detail can differ, because this set is written for volunteers.
+
+Where support for a library is ever offered commercially, or the library is maintained by an
+organisation and not by volunteers, it follows the set for applications instead, without document
+05 (applications and services) and without the voluntary maintenance profile, together with the
+library-only requirements of this set (the LIB requirements of document 01, and KMP-21 of annex
+A1). For an id that is in both sets, the text of the set for applications applies.
 
 Third-party dependencies, including the language runtime and its standard library, are not required
 to meet these requirements: they are checked when added (DEP-03) and scanned (DEP-05).
